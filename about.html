@@ -4,19 +4,34 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About: SE London Local History</title>
+  <meta name="theme-color" content="#f6f1e7">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<main class="page">
-  <header>
-    <strong>SE London Local History</strong>
-    <nav><a href="index.html">Map</a><a href="research-your-house.html">Research your house</a></nav>
-  </header>
-
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-text">
+      <span class="brand-name">SE London Local History</span>
+      <span class="brand-sub">Deptford · Lewisham · Greenwich · Brockley · St Johns</span>
+    </span>
+  </a>
+  <nav class="topnav" aria-label="Site">
+    <a href="index.html">Map</a>
+    <a href="research-your-house.html"><span class="long">Research your house</span><span class="short">Your house</span></a>
+    <a href="about.html" aria-current="page">About</a>
+  </nav>
+</header>
+<div class="page-hero"><div class="inner">
+  <p class="eyebrow">About</p>
   <h1>About the project</h1>
-  <p>SE London Local History is an open, citable record of the history of <strong>Deptford, Lewisham, Greenwich, Brockley and St Johns</strong>. It is organised by place: each pin on the map is a street or building, with a dated timeline.</p>
-
-  <h2>How we work</h2>
+  <p class="lede">SE London Local History is an open, citable record of the history of <strong>Deptford, Lewisham, Greenwich, Brockley and St Johns</strong>. It is organised by place: each pin on the map is a street or building, with a dated timeline.</p>
+</div></div>
+<main class="page">
+<h2>How we work</h2>
   <ul>
     <li><strong>Every fact has a source</strong>, such as a census, a Post Office directory, a Charles Booth notebook, an Ordnance Survey map, a London Metropolitan Archives record, a newspaper or a listing.</li>
     <li><strong>Every fact has a confidence rating</strong>:
@@ -41,5 +56,8 @@
     <p><strong>[Placeholder]</strong> How people can contact the project, for example a project email address or a GitHub issues link. A full "contribute" page is planned for a later version.</p>
   </div>
 </main>
+<footer class="page-footer">
+  SE London Local History · Historic maps reproduced with the permission of the <a href="https://maps.nls.uk/">National Library of Scotland</a> (CC-BY) · <a href="index.html">Back to the map</a>
+</footer>
 </body>
 </html>

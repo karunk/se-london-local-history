@@ -2,44 +2,68 @@
 <html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f1e7">
   <title>SE London Local History: map</title>
   <meta name="description" content="A map of local history in Deptford, Lewisham, Greenwich, Brockley and St Johns, with sources for every fact and historic Ordnance Survey maps from 1848 to 1964.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="map-page">
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">
+        <span class="brand-name">SE London Local History</span>
+        <span class="brand-sub">Deptford · Lewisham · Greenwich · Brockley · St Johns</span>
+      </span>
+    </a>
+    <nav class="topnav" aria-label="Site">
+      <a href="research-your-house.html"><span class="long">Research your house</span><span class="short">Your house</span></a>
+      <a href="about.html">About</a>
+      <button type="button" id="open-welcome" class="icon-button" aria-label="How to use this map" title="How to use this map">?</button>
+    </nav>
+  </header>
+
   <div id="map" role="application" aria-label="Map of local history entries"></div>
 
-  <div class="map-title">
-    <strong>SE London Local History</strong>
-    <button type="button" id="open-welcome" class="link-button">About this map</button>
-  </div>
-
-  <div id="era-panel" class="era-panel leaflet-control" aria-label="Historic map layers">
-    <h2>Historic maps</h2>
-    <div id="era-options" role="radiogroup"></div>
-    <label class="opacity">Fade <input type="range" id="opacity" min="0" max="1" step="0.05" value="1"></label>
-    <p class="era-note">Ordnance Survey maps were surveyed in editions, so each layer covers a span of years.</p>
+  <div id="era-panel" class="era-bar" aria-label="Historic map layers">
+    <div class="era-row">
+      <span class="era-label">Map</span>
+      <div id="era-options" class="era-options" role="radiogroup" aria-label="Map year"></div>
+      <label class="opacity" title="Fade the historic map to see today's streets underneath">
+        <span class="visually-hidden">Fade historic map</span>
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
+        <input type="range" id="opacity" min="0" max="1" step="0.05" value="1">
+      </label>
+    </div>
+    <p id="era-caption" class="era-caption" aria-live="polite"></p>
   </div>
 
   <aside id="details" class="details" aria-label="Place details" hidden>
-    <button type="button" class="details-close" aria-label="Close">&times;</button>
+    <div class="sheet-handle" aria-hidden="true"><span></span></div>
+    <button type="button" class="details-close" aria-label="Close">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 3.5l9 9m0-9l-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
     <div class="details-body"></div>
   </aside>
 
-  <dialog id="welcome" aria-labelledby="welcome-title">
-    <h1 id="welcome-title">Welcome to SE London Local History</h1>
-    <p>This is a growing, open record of the history of <strong>Deptford, Lewisham, Greenwich, Brockley and St Johns</strong>.</p>
-    <p>Click a pin to read about a place in the side panel. Every fact lists its source and how sure we are of it:
-      <span class="badge confirmed">Confirmed</span>
-      <span class="badge likely">Likely</span>
-      <span class="badge lore">Lore</span>.
-    </p>
-    <p>Use the panel on the right to lay historic Ordnance Survey maps from 1848 to the 1960s over today's streets.</p>
+  <dialog id="welcome" class="welcome" aria-labelledby="welcome-title">
+    <p class="eyebrow">An open, sourced local history</p>
+    <h1 id="welcome-title">Explore the history of SE London, street by street</h1>
+    <p class="lede">A growing record of <strong>Deptford, Lewisham, Greenwich, Brockley and St Johns</strong>, built from census returns, directories, maps and archives.</p>
+    <ul class="how">
+      <li><span class="how-icon pin-icon" aria-hidden="true"></span><span><strong>Tap a pin</strong> to read a place's story, timeline and sources.</span></li>
+      <li><span class="how-icon era-icon" aria-hidden="true">1850</span><span><strong>Travel in time</strong> with the year strip: Ordnance Survey maps from 1848 to the 1960s, laid over today's streets.</span></li>
+      <li><span class="how-icon conf-icon" aria-hidden="true"><i class="dot confirmed"></i><i class="dot likely"></i><i class="dot lore"></i></span><span><strong>Every fact is rated</strong>
+        <span class="badge confirmed">Confirmed</span> <span class="badge likely">Likely</span> or <span class="badge lore">Lore</span>, so you know how sure we are.</span></li>
+    </ul>
     <div class="dialog-actions">
-      <a class="button secondary" href="about.html">More info</a>
+      <a class="button secondary" href="about.html">About the project</a>
       <button type="button" class="button" id="close-welcome" autofocus>Explore the map</button>
     </div>
   </dialog>

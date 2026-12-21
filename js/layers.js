@@ -15,21 +15,21 @@ window.NLS_ATTRIBUTION =
 window.HISTORIC_LAYERS = [
   {
     id: "os-1850",
-    label: "1848–1851",
+    label: "1848–51",
     title: "OS London, 1:5,280 (five feet to the mile), surveyed 1848–51",
     url: "https://mapseries-tilesets.s3.amazonaws.com/os/town-england/London-5280/{z}/{x}/{y}.png",
     maxNativeZoom: 18,
   },
   {
     id: "os-1870",
-    label: "1862–1874",
+    label: "1862–74",
     title: "OS London Town Plan, 1:1,056, surveyed 1862–74 (gaps, e.g. central Lewisham)",
     url: "https://mapseries-tilesets.s3.amazonaws.com/os/town-england/London-1870s/{z}/{x}/{y}.png",
     maxNativeZoom: 20,
   },
   {
     id: "os-1890",
-    label: "1893–1895",
+    label: "1893–95",
     title: "OS London Town Plan, 1:1,056, surveyed 1893–95",
     url: "https://mapseries-tilesets.s3.amazonaws.com/london_1890s/{z}/{x}/{y}.png",
     maxNativeZoom: 20,
@@ -48,7 +48,7 @@ window.HISTORIC_LAYERS = [
   },
   {
     id: "os-1950",
-    label: "1947–1964",
+    label: "1947–64",
     title: "OS National Grid, 1:1,250 / 1:2,500, 1947–64 (the nearest layer to 1955)",
     url: "https://mapseries-tilesets.s3.amazonaws.com/london_1940s/{z}/{x}/{y}.png",
     maxNativeZoom: 19,
