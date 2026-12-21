@@ -6,7 +6,7 @@
   "use strict";
 
   const CENTRE = [51.4705, -0.0255]; // between Deptford, Lewisham, Greenwich, Brockley and St Johns
-  const map = L.map("map", { zoomControl: true, maxZoom: 20, zoomSnap: 0.25 }).setView(CENTRE, 14);
+  const map = L.map("map", { zoomControl: true, maxZoom: 20 }).setView(CENTRE, 14);
 
   const modern = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 20,
