@@ -4,6 +4,9 @@ An open, citable map of local history for Deptford, Lewisham, Greenwich, Brockle
 
 It's a plain static site: HTML, CSS and JavaScript with [Leaflet](https://leafletjs.com/) and [Allmaps](https://allmaps.org/), loaded from CDNs. There's no build step and no backend.
 
+**Live site:** <https://karunk.github.io/se-london-local-history/>
+**Editor:** <https://karunk.github.io/se-london-local-history/admin/>
+
 ## Run it locally
 
 ```bash
@@ -11,26 +14,31 @@ cd ~/Projects/LocalHistory
 scripts/dev.sh
 ```
 
-- Map: <http://localhost:8000>
-- Editor: <http://localhost:8000/admin/> (click **Login**; locally there's no password)
-
-`scripts/dev.sh` starts two things: `scripts/serve.py`, a small web server that rebuilds `data/entries.json` from the entry files on every page load, and `decap-server`, which lets the editor save straight to files on disk. It needs Node.js, installed for your user in `~/.local/node` (add `export PATH="$HOME/.local/node/bin:$PATH"` to `~/.zshrc` to use `node` and `npm` in your own terminal). Ctrl-C stops both.
-
-To view the map without the editor: `python3 scripts/serve.py`.
+Then open <http://localhost:8000>. `scripts/dev.sh` runs `scripts/serve.py`, a small web server that rebuilds `data/entries.json` from the entry files on every page load. Ctrl-C stops it.
 
 ## Editing pins
 
-The editor at `/admin` is [Decap CMS](https://decapcms.org/), configured in `admin/config.yml`. Each pin is one JSON file in `data/entries/`, and uploaded images go to `images/pins/`. Locally, saving writes the files and you commit them with git. Once the site is hosted, saving commits to GitHub and the site redeploys.
+The editor at `/admin` is [Sveltia CMS](https://sveltiacms.app/), a Decap-compatible editor configured in `admin/config.yml`. Each pin is one JSON file in `data/entries/`, and uploaded images go to `images/pins/`.
+
+**Online (any device):**
+
+1. Create a token once: GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token. Repository access: *Only select repositories* → `se-london-local-history`. Permissions: *Contents: Read and write*. Pick an expiry (e.g. 1 year) and copy the token.
+2. Open <https://karunk.github.io/se-london-local-history/admin/>, click **Sign In with Token** and paste it. The browser remembers it.
+3. Each save is a commit to `main`; GitHub Actions rebuilds the site in about a minute. Run `git pull` on your Mac afterwards to get the changes locally.
+
+**Locally (Chrome or Edge):** with `scripts/dev.sh` running, open <http://localhost:8000/admin/>, choose **Work with Local Repository** and select the `LocalHistory` folder. Saves go straight to the files; commit and push with git as usual. (Safari and Firefox can't do this; use the online editor instead.)
+
+Tips:
 
 - To get coordinates for a new pin, right-click (or long-press) the spot on the map.
-- Every timeline item needs a source ID that matches a source in the same pin, and a confidence. `scripts/build_index.py` checks this; problems are printed in the terminal running `dev.sh`, and the map keeps showing the last good data.
+- Every timeline item needs a source ID that matches a source in the same pin, and a confidence. `scripts/build_index.py` checks this (locally in the terminal running `dev.sh`, and online in the deploy job, which fails rather than publish a broken entry).
 - Keep images under about 500 KB (around 1200px on the long side). Tick "Show on the public map" only for public-domain images or ones used with permission.
 
-### Hosting (not set up yet)
+## Hosting
 
-- `.github/workflows/pages.yml` builds `data/entries.json` and publishes the site to GitHub Pages on every push to `main`.
-- `oauth-worker/` is the small Cloudflare Worker the hosted editor needs for GitHub login. Its README has the setup steps.
-- Then set `repo` and `base_url` in `admin/config.yml`.
+`.github/workflows/pages.yml` builds `data/entries.json` and the georeferencing files, then publishes the site to GitHub Pages on every push to `main`, including saves from the editor.
+
+`oauth-worker/` is an optional GitHub-login proxy (Cloudflare Worker) for when other people need to edit without making tokens. It isn't deployed.
 
 ## Layout
 
@@ -45,13 +53,13 @@ js/app.js                  Map, pins and pop-ups
 data/georef/               1914 and 1938 sheet georeferencing (see below)
 data/entries/*.json        One file per place: the source of truth
 data/entries.json          Generated from data/entries/ (not committed)
-admin/                     Decap CMS editor (config.yml defines the pin form)
+admin/                     Sveltia CMS editor (config.yml defines the pin form)
 images/pins/               Images uploaded through the editor
-oauth-worker/              GitHub login proxy for the hosted editor (not deployed)
+oauth-worker/              Optional GitHub login proxy for the editor (not deployed)
 images/postcards/          Postcard scans for pop-ups
 scripts/build_index.py     Validates entries and builds data/entries.json
 scripts/build_georef.py    Builds data/georef/<layer>.json from sheets.json
-scripts/serve.py, dev.sh   Local server, and server + editor backend together
+scripts/serve.py, dev.sh   Local web server (dev.sh is the short way to start it)
 ```
 
 ## Adding an entry

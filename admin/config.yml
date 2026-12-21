@@ -1,15 +1,15 @@
-# Decap CMS configuration. See README "Editing pins".
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+# Editor configuration (Sveltia CMS, which reads Decap-style config). See README "Editing pins".
 #
-# Locally: run scripts/dev.sh, then open http://localhost:8000/admin/
-# (local_backend makes Decap save straight to files on disk via decap-server).
-#
-# Hosted: fill in repo and base_url below once the GitHub repo and the
-# OAuth proxy (Cloudflare Worker) exist.
+# Online:  https://karunk.github.io/se-london-local-history/admin/  -> "Sign In with Token"
+#          (a fine-grained GitHub token with Contents: read and write on this repo).
+#          Each save is a commit to main; the site redeploys in about a minute.
+# Locally: run scripts/dev.sh, open http://localhost:8000/admin/ in Chrome or Edge,
+#          choose "Work with Local Repository" and select the LocalHistory folder.
 backend:
   name: github
-  repo: OWNER/REPO            # TODO: your GitHub repo, e.g. karun/se-london-local-history
+  repo: karunk/se-london-local-history
   branch: main
-  # base_url: https://YOUR-WORKER.workers.dev   # TODO: OAuth proxy URL
   commit_messages:
     create: "Add pin: {{slug}}"
     update: "Update pin: {{slug}}"
@@ -17,10 +17,8 @@ backend:
     uploadMedia: "Upload image: {{path}}"
     deleteMedia: "Delete image: {{path}}"
 
-local_backend: true
-
-site_url: http://localhost:8000
-display_url: http://localhost:8000
+site_url: https://karunk.github.io/se-london-local-history/
+display_url: https://karunk.github.io/se-london-local-history/
 
 media_folder: images/pins
 public_folder: images/pins

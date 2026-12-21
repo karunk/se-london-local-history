@@ -1,6 +1,6 @@
-# GitHub login for the hosted editor
+# Optional: GitHub login for other editors
 
-Not set up yet. Do this only when the site is on GitHub Pages.
+Not deployed. Today the editor uses "Sign In with Token" (see the main README). Set this up only if other people need to edit without creating tokens.
 
 The editor at `/admin` needs a GitHub login to save changes, and GitHub Pages can't run the small server step that login needs. This folder is a Cloudflare Worker (free plan) that does that step. The site itself stays on GitHub Pages.
 
@@ -14,6 +14,6 @@ The editor at `/admin` needs a GitHub login to save changes, and GitHub Pages ca
    npx wrangler deploy
    ```
    Set `ALLOWED_ORIGIN` in `wrangler.toml` to your site's origin first, e.g. `https://karun.github.io`.
-3. **Point Decap at it.** In `admin/config.yml`, set `repo:` to your repo and uncomment `base_url:` with the worker URL. Change `site_url` and `display_url` to the public site.
+3. **Point the editor at it.** In `admin/config.yml`, add `base_url:` with the worker URL under `backend:`. Check the [Sveltia docs](https://sveltiacms.app/docs/backends/github) first: Sveltia also offers its own authenticator.
 
 Only people with write access to the repo can save. Each save is a commit to `main`, which redeploys the site.

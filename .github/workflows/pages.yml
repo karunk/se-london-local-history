@@ -27,7 +27,7 @@ jobs:
       - run: python3 scripts/build_index.py
       - run: python3 scripts/build_georef.py
       - name: Leave tooling out of the published site
-        run: rm -rf node_modules oauth-worker scripts .github package.json package-lock.json
+        run: rm -rf oauth-worker scripts .github
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
