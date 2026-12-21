@@ -153,7 +153,7 @@
   L.DomEvent.disableClickPropagation(panel);
   L.DomEvent.disableScrollPropagation(panel);
 
-  fetch("data/entries.json")
+  fetch("data/entries.json", { cache: "no-cache" }) // always check for new pins
     .then((r) => {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
