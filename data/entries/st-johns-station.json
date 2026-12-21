@@ -1,0 +1,24 @@
+{
+  "id": "st-johns-station",
+  "title": "St Johns station",
+  "area": "St Johns",
+  "place": "Between New Cross and Lewisham, SE8",
+  "lat": 51.4691,
+  "lon": -0.0225,
+  "summary": "Opened by the South Eastern Railway in 1873 on the North Kent line, which had run through the site since 1849. Nearby, on 4 December 1957, two trains collided in dense fog, killing 90 people (the Lewisham rail crash).",
+  "timeline": [
+    { "date": "1849", "event": "The South Eastern Railway opened the North Kent Line through the site.", "source": "wp-st-johns", "confidence": "Likely" },
+    { "date": "1873-06-01", "event": "Station opened.", "source": "wp-st-johns", "confidence": "Likely" },
+    { "date": "1898-03-21", "event": "Two trains collided in thick fog at the station, killing three people.", "source": "wp-st-johns", "confidence": "Likely" },
+    { "date": "1957-12-04", "event": "Lewisham rail crash: two trains collided in dense fog near St Johns; 90 people died and 173 were injured.", "source": "wp-lewisham-crash", "confidence": "Likely" }
+  ],
+  "sources": [
+    { "id": "wp-st-johns", "citation": "Wikipedia, 'St Johns railway station' (secondary source; primary references to be checked)", "url": "https://en.wikipedia.org/wiki/St_Johns_railway_station", "accessed": "2026-12-21" },
+    { "id": "wp-lewisham-crash", "citation": "Wikipedia, 'Lewisham rail crash' (secondary source; the Ministry of Transport accident report is the primary source)", "url": "https://en.wikipedia.org/wiki/Lewisham_rail_crash", "accessed": "2026-12-21" }
+  ],
+  "images": [],
+  "open_questions": [
+    "Confirm the 1873 opening date and the 1898 accident from a primary source (Board of Trade accident report, Railways Archive, or contemporary newspapers).",
+    "Find the Ministry of Transport report on the 1957 crash and cite it directly."
+  ]
+}

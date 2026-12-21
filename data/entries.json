@@ -1,0 +1,307 @@
+[
+ {
+  "id": "brockley-station",
+  "title": "Brockley station",
+  "area": "Brockley",
+  "place": "Brockley, SE4",
+  "lat": 51.4645,
+  "lon": -0.0369,
+  "summary": "A station on the former London and Croydon Railway line (opened 1839). The station itself opened in 1871; its original buildings were demolished in the 1970s.",
+  "timeline": [
+   {
+    "date": "1839",
+    "event": "The London and Croydon Railway opened the line through Brockley.",
+    "source": "wp-brockley",
+    "confidence": "Likely"
+   },
+   {
+    "date": "1871-03-06",
+    "event": "Brockley station opened.",
+    "source": "wp-brockley",
+    "confidence": "Likely"
+   },
+   {
+    "date": "1970/1979",
+    "event": "Original station buildings demolished in the 1970s.",
+    "source": "wp-brockley",
+    "confidence": "Likely"
+   }
+  ],
+  "sources": [
+   {
+    "id": "wp-brockley",
+    "citation": "Wikipedia, 'Brockley railway station' (secondary source; primary references to be checked)",
+    "url": "https://en.wikipedia.org/wiki/Brockley_railway_station",
+    "accessed": "2026-12-21"
+   }
+  ],
+  "images": [],
+  "open_questions": [
+   "Which company opened the station in 1871? Wikipedia does not say clearly.",
+   "Confirm the 1871 opening date from a primary source."
+  ]
+ },
+ {
+  "id": "deptford-town-hall",
+  "title": "Former Deptford Town Hall",
+  "area": "Deptford / New Cross",
+  "place": "New Cross Road, SE14",
+  "lat": 51.47527,
+  "lon": -0.03782,
+  "summary": "Built 1903–07 (opened 1905) for the new Metropolitan Borough of Deptford, in an Edwardian Baroque style by Lanchester, Stewart and Rickards, with sculpture celebrating Deptford's naval and maritime links. Listed Grade II*.",
+  "timeline": [
+   {
+    "date": "1892",
+    "event": "Site on New Cross Road acquired for public baths and washhouses.",
+    "source": "he-1193691",
+    "confidence": "Confirmed"
+   },
+   {
+    "date": "1900",
+    "event": "Metropolitan Borough of Deptford created under the London Government Act 1899.",
+    "source": "he-1193691",
+    "confidence": "Confirmed"
+   },
+   {
+    "date": "1902",
+    "event": "Design competition held, assessed by John Belcher.",
+    "source": "he-1193691",
+    "confidence": "Confirmed"
+   },
+   {
+    "date": "1905",
+    "event": "Town hall opened (building work 1903–07). Builder: HL Holloway of Deptford.",
+    "source": "he-1193691",
+    "confidence": "Confirmed"
+   }
+  ],
+  "sources": [
+   {
+    "id": "he-1193691",
+    "citation": "Historic England, National Heritage List for England, entry 1193691: Former Deptford Town Hall (NGR TQ 36369 76971)",
+    "url": "https://historicengland.org.uk/listing/the-list/list-entry/1193691",
+    "accessed": "2026-12-21"
+   }
+  ],
+  "images": [],
+  "open_questions": []
+ },
+ {
+  "id": "master-shipwrights-house",
+  "title": "Master Shipwright's House, Royal Dockyard",
+  "area": "Deptford",
+  "place": "Watergate Street, SE8",
+  "lat": 51.48542,
+  "lon": -0.02522,
+  "summary": "Built in 1708 as the residence of the Master Shipwright of the Royal Naval Dockyard at Deptford, with views across the whole dockyard. Listed Grade II*.",
+  "timeline": [
+   {
+    "date": "1708",
+    "event": "Built as the Master Shipwright's residence, probably designed by Joseph Allin (Master Shipwright from 1705).",
+    "source": "he-1213984",
+    "confidence": "Confirmed"
+   },
+   {
+    "date": "1710",
+    "event": "Single-storey range added to the north-east.",
+    "source": "he-1213984",
+    "confidence": "Confirmed"
+   },
+   {
+    "date": "1805/1809",
+    "event": "House and range remodelled c.1805–9, with a two-storey extension in 1809.",
+    "source": "he-1213984",
+    "confidence": "Confirmed"
+   }
+  ],
+  "sources": [
+   {
+    "id": "he-1213984",
+    "citation": "Historic England, National Heritage List for England, entry 1213984: Former Master Shipwright's House at Royal Dockyard, Deptford (NGR TQ 37213 78123)",
+    "url": "https://historicengland.org.uk/listing/the-list/list-entry/1213984",
+    "accessed": "2026-12-21"
+   }
+  ],
+  "images": [],
+  "open_questions": []
+ },
+ {
+  "id": "st-johns-station",
+  "title": "St Johns station",
+  "area": "St Johns",
+  "place": "Between New Cross and Lewisham, SE8",
+  "lat": 51.4691,
+  "lon": -0.0225,
+  "summary": "Opened by the South Eastern Railway in 1873 on the North Kent line, which had run through the site since 1849. Nearby, on 4 December 1957, two trains collided in dense fog, killing 90 people (the Lewisham rail crash).",
+  "timeline": [
+   {
+    "date": "1849",
+    "event": "The South Eastern Railway opened the North Kent Line through the site.",
+    "source": "wp-st-johns",
+    "confidence": "Likely"
+   },
+   {
+    "date": "1873-06-01",
+    "event": "Station opened.",
+    "source": "wp-st-johns",
+    "confidence": "Likely"
+   },
+   {
+    "date": "1898-03-21",
+    "event": "Two trains collided in thick fog at the station, killing three people.",
+    "source": "wp-st-johns",
+    "confidence": "Likely"
+   },
+   {
+    "date": "1957-12-04",
+    "event": "Lewisham rail crash: two trains collided in dense fog near St Johns; 90 people died and 173 were injured.",
+    "source": "wp-lewisham-crash",
+    "confidence": "Likely"
+   }
+  ],
+  "sources": [
+   {
+    "id": "wp-st-johns",
+    "citation": "Wikipedia, 'St Johns railway station' (secondary source; primary references to be checked)",
+    "url": "https://en.wikipedia.org/wiki/St_Johns_railway_station",
+    "accessed": "2026-12-21"
+   },
+   {
+    "id": "wp-lewisham-crash",
+    "citation": "Wikipedia, 'Lewisham rail crash' (secondary source; the Ministry of Transport accident report is the primary source)",
+    "url": "https://en.wikipedia.org/wiki/Lewisham_rail_crash",
+    "accessed": "2026-12-21"
+   }
+  ],
+  "images": [],
+  "open_questions": [
+   "Confirm the 1873 opening date and the 1898 accident from a primary source (Board of Trade accident report, Railways Archive, or contemporary newspapers).",
+   "Find the Ministry of Transport report on the 1957 crash and cite it directly."
+  ]
+ },
+ {
+  "id": "st-mary-lewisham",
+  "title": "St Mary the Virgin, Lewisham",
+  "area": "Lewisham",
+  "place": "Lewisham High Street, SE13",
+  "lat": 51.45568,
+  "lon": -0.01603,
+  "summary": "Lewisham's parish church, at the heart of the former village. The base of the tower is late medieval; the rest was rebuilt in 1774–7 by George Gibson junior, with an unusual portico facing the High Street. Listed Grade II*.",
+  "timeline": [
+   {
+    "date": "1498/1512",
+    "event": "Late medieval tower base (recorded building dates of 1498 and 1512).",
+    "source": "he-1193297",
+    "confidence": "Confirmed"
+   },
+   {
+    "date": "1774/1777",
+    "event": "Top of the tower and body of the church rebuilt by local architect George Gibson junior.",
+    "source": "he-1193297",
+    "confidence": "Confirmed"
+   },
+   {
+    "date": "1881/1882",
+    "event": "Interior remodelled and chancel built by A W Blomfield.",
+    "source": "he-1193297",
+    "confidence": "Confirmed"
+   }
+  ],
+  "sources": [
+   {
+    "id": "he-1193297",
+    "citation": "Historic England, National Heritage List for England, entry 1193297: Church of St Mary the Virgin (NGR TQ 37941 74833)",
+    "url": "https://historicengland.org.uk/listing/the-list/list-entry/1193297",
+    "accessed": "2026-12-21"
+   }
+  ],
+  "images": [],
+  "open_questions": []
+ },
+ {
+  "id": "st-nicholas-deptford",
+  "title": "St Nicholas Church, Deptford Green",
+  "area": "Deptford",
+  "place": "Deptford Green, SE8",
+  "lat": 51.48198,
+  "lon": -0.02274,
+  "summary": "Deptford's old parish church, near the former Royal Dockyard. The west tower is about 1500 on a 13th-century foundation; the body of the church was rebuilt in 1697 and restored after Second World War bomb damage. Listed Grade II*.",
+  "timeline": [
+   {
+    "date": "1500",
+    "event": "West tower built c.1500, on a 13th-century foundation (date approximate).",
+    "source": "he-1358943",
+    "confidence": "Confirmed"
+   },
+   {
+    "date": "1697",
+    "event": "Body of the church rebuilt by Charles Stanton, carpenter.",
+    "source": "he-1358943",
+    "confidence": "Confirmed"
+   },
+   {
+    "date": "1903/1904",
+    "event": "Upper stage of the tower rebuilt by Robert Pearsall after gale damage.",
+    "source": "he-1358943",
+    "confidence": "Confirmed"
+   },
+   {
+    "date": "1955/1958",
+    "event": "Extensively restored by Thomas Ford following bomb damage; nave shortened.",
+    "source": "he-1358943",
+    "confidence": "Confirmed"
+   }
+  ],
+  "sources": [
+   {
+    "id": "he-1358943",
+    "citation": "Historic England, National Heritage List for England, entry 1358943: Church of St Nicholas (NGR TQ 37396 77745)",
+    "url": "https://historicengland.org.uk/listing/the-list/list-entry/1358943",
+    "accessed": "2026-12-21"
+   }
+  ],
+  "images": [],
+  "open_questions": [
+   "Which date did the bomb damage happen? The listing says only that restoration followed bomb damage."
+  ]
+ },
+ {
+  "id": "st-paul-deptford",
+  "title": "St Paul's Church, Deptford",
+  "area": "Deptford",
+  "place": "Deptford Church Street, SE8",
+  "lat": 51.47962,
+  "lon": -0.02442,
+  "summary": "A Grade I listed English Baroque parish church designed by Thomas Archer, built 1713–30. Historic England describes it as a large and magnificent church in a strongly modelled Classical style, raised on a stone terrace with a crypt below.",
+  "timeline": [
+   {
+    "date": "1713/1730",
+    "event": "Built to designs by Thomas Archer.",
+    "source": "he-1080003",
+    "confidence": "Confirmed"
+   },
+   {
+    "date": "1856",
+    "event": "Restored by J Whichcord (further restorations in the 20th century).",
+    "source": "he-1080003",
+    "confidence": "Confirmed"
+   },
+   {
+    "date": "1950-07-05",
+    "event": "First listed, now at Grade I.",
+    "source": "he-1080003",
+    "confidence": "Confirmed"
+   }
+  ],
+  "sources": [
+   {
+    "id": "he-1080003",
+    "citation": "Historic England, National Heritage List for England, entry 1080003: Church of St Paul (NGR TQ 37286 77480)",
+    "url": "https://historicengland.org.uk/listing/the-list/list-entry/1080003",
+    "accessed": "2026-12-21"
+   }
+  ],
+  "images": [],
+  "open_questions": []
+ }
+]

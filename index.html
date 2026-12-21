@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SE London Local History: map</title>
+  <meta name="description" content="A map of local history in Deptford, Lewisham, Greenwich, Brockley and St Johns, with sources for every fact and historic Ordnance Survey maps from 1848 to 1964.">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="map-page">
+  <div id="map" role="application" aria-label="Map of local history entries"></div>
+
+  <div class="map-title">
+    <strong>SE London Local History</strong>
+    <button type="button" id="open-welcome" class="link-button">About this map</button>
+  </div>
+
+  <div id="era-panel" class="era-panel leaflet-control" aria-label="Historic map layers">
+    <h2>Historic maps</h2>
+    <div id="era-options" role="radiogroup"></div>
+    <label class="opacity">Fade <input type="range" id="opacity" min="0" max="1" step="0.05" value="1"></label>
+    <p class="era-note">Ordnance Survey maps were surveyed in editions, so each layer covers a span of years.</p>
+  </div>
+
+  <dialog id="welcome" aria-labelledby="welcome-title">
+    <h1 id="welcome-title">Welcome to SE London Local History</h1>
+    <p>This is a growing, open record of the history of <strong>Deptford, Lewisham, Greenwich, Brockley and St Johns</strong>.</p>
+    <p>Click a pin to read about a place. Every fact lists its source and how sure we are of it:
+      <span class="badge confirmed">Confirmed</span>
+      <span class="badge likely">Likely</span>
+      <span class="badge lore">Lore</span>.
+    </p>
+    <p>Use the panel on the right to lay historic Ordnance Survey maps from 1848 to the 1960s over today's streets.</p>
+    <div class="dialog-actions">
+      <a class="button secondary" href="about.html">More info</a>
+      <button type="button" class="button" id="close-welcome" autofocus>Explore the map</button>
+    </div>
+  </dialog>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="js/layers.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

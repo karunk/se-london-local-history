@@ -1,0 +1,20 @@
+{
+  "id": "st-nicholas-deptford",
+  "title": "St Nicholas Church, Deptford Green",
+  "area": "Deptford",
+  "place": "Deptford Green, SE8",
+  "lat": 51.48198,
+  "lon": -0.02274,
+  "summary": "Deptford's old parish church, near the former Royal Dockyard. The west tower is about 1500 on a 13th-century foundation; the body of the church was rebuilt in 1697 and restored after Second World War bomb damage. Listed Grade II*.",
+  "timeline": [
+    { "date": "1500", "event": "West tower built c.1500, on a 13th-century foundation (date approximate).", "source": "he-1358943", "confidence": "Confirmed" },
+    { "date": "1697", "event": "Body of the church rebuilt by Charles Stanton, carpenter.", "source": "he-1358943", "confidence": "Confirmed" },
+    { "date": "1903/1904", "event": "Upper stage of the tower rebuilt by Robert Pearsall after gale damage.", "source": "he-1358943", "confidence": "Confirmed" },
+    { "date": "1955/1958", "event": "Extensively restored by Thomas Ford following bomb damage; nave shortened.", "source": "he-1358943", "confidence": "Confirmed" }
+  ],
+  "sources": [
+    { "id": "he-1358943", "citation": "Historic England, National Heritage List for England, entry 1358943: Church of St Nicholas (NGR TQ 37396 77745)", "url": "https://historicengland.org.uk/listing/the-list/list-entry/1358943", "accessed": "2026-12-21" }
+  ],
+  "images": [],
+  "open_questions": ["Which date did the bomb damage happen? The listing says only that restoration followed bomb damage."]
+}

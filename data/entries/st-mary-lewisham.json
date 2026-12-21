@@ -1,0 +1,19 @@
+{
+  "id": "st-mary-lewisham",
+  "title": "St Mary the Virgin, Lewisham",
+  "area": "Lewisham",
+  "place": "Lewisham High Street, SE13",
+  "lat": 51.45568,
+  "lon": -0.01603,
+  "summary": "Lewisham's parish church, at the heart of the former village. The base of the tower is late medieval; the rest was rebuilt in 1774–7 by George Gibson junior, with an unusual portico facing the High Street. Listed Grade II*.",
+  "timeline": [
+    { "date": "1498/1512", "event": "Late medieval tower base (recorded building dates of 1498 and 1512).", "source": "he-1193297", "confidence": "Confirmed" },
+    { "date": "1774/1777", "event": "Top of the tower and body of the church rebuilt by local architect George Gibson junior.", "source": "he-1193297", "confidence": "Confirmed" },
+    { "date": "1881/1882", "event": "Interior remodelled and chancel built by A W Blomfield.", "source": "he-1193297", "confidence": "Confirmed" }
+  ],
+  "sources": [
+    { "id": "he-1193297", "citation": "Historic England, National Heritage List for England, entry 1193297: Church of St Mary the Virgin (NGR TQ 37941 74833)", "url": "https://historicengland.org.uk/listing/the-list/list-entry/1193297", "accessed": "2026-12-21" }
+  ],
+  "images": [],
+  "open_questions": []
+}
