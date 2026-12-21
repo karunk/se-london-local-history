@@ -29,7 +29,7 @@ Tips:
 - To add a pin at a spot, right-click (or long-press) it on the map and choose **+ Add a pin here**. The editor opens in a new tab with the latitude and longitude filled in. The link only shows on localhost, or in a browser that has signed in at `/admin`; everyone else just sees the coordinates.
 - Only Title, Description and the location are required. The file name is made from the title.
 - `scripts/build_index.py` checks pins (in the terminal running `dev.sh`, and in the deploy job's log). A pin with no title or location is left off the map; anything else is only a warning, so one unfinished pin never stops the site from updating.
-- Keep images under about 500 KB (around 1200px on the long side). Tick "Show on the public map" only for public-domain images, your own photos, or ones used with permission. Unticked images are deleted from the published site by the deploy job, but they are still in the GitHub repo, which is public, so don't upload images you have no right to share at all.
+- Keep images under about 500 KB (around 1200px on the long side). Add a credit saying where each image came from. Untick "Show on the public map" to keep an image off the site (it is still in the public GitHub repo).
 
 ## Hosting
 
@@ -83,8 +83,8 @@ Only `title`, `summary`, `lat` and `lon` are required.
     {
       "file": "images/pins/example.jpg",
       "caption": "What the image shows",
-      "rights": "Unknown | Public domain (published before 1900) | Public domain (other) | With permission (...) | My own photo",
-      "publish": false
+      "credit": "Where it came from, e.g. own postcard, eBay listing, Lewisham Archives",
+      "publish": true
     }
   ],
   "area": "Deptford | Lewisham | Greenwich | Brockley | St Johns",
@@ -103,7 +103,7 @@ A timeline item's `source` is the number of a source in the `sources` list (1 fo
 - **Every fact has a source and a confidence.** *Confirmed*: primary or authoritative source (census, directory, OS map, LMA record, statutory listing). *Likely*: reliable secondary source not yet checked against a primary one (for example Wikipedia). *Lore*: community memory, unverified.
 - **Never guess.** Put unknowns in `open_questions`.
 - **No living people, private family records or home addresses.**
-- **Images**: only set `"publish": true` if the image is out of copyright, your own, or used with permission. Pre-1900 postcards are approved for publishing.
+- **Images**: give each one a credit (where it came from). Publishing is the project owner's call; set `"publish": false` to keep one off the map.
 - **Coordinates**: for listed buildings, convert the National Grid Reference in the Historic England entry to latitude and longitude (WGS84).
 
 ## Historic map layers

@@ -93,17 +93,8 @@ collections:
         fields:
           - { label: Image, name: file, widget: image, hint: "About 1200px on the long side and under 500 KB." }
           - { label: Caption, name: caption, widget: string, required: false }
-          - label: Rights
-            name: rights
-            widget: select
-            default: "Unknown"
-            options:
-              - "Unknown"
-              - "Public domain (published before 1900)"
-              - "Public domain (other)"
-              - "With permission (say whose in the caption)"
-              - "My own photo"
-          - { label: Show on the public map, name: publish, widget: boolean, default: false, hint: "Only tick this for public-domain images, your own photos, or ones used with permission. Unticked images are kept out of the public site." }
+          - { label: Credit, name: credit, widget: string, required: false, hint: "Where the image came from, e.g. Own postcard, eBay listing, Lewisham Archives." }
+          - { label: Show on the public map, name: publish, widget: boolean, default: true }
 
       # ---- Optional extras, folded away ----
       - label: Area

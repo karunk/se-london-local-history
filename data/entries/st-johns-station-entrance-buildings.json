@@ -7,12 +7,17 @@
   "lon": -0.02338,
   "sources": [
     {
-      "citation": "photo auction",
+      "citation": "eBay auction listing of a 1980 photograph (public listing)",
       "url": "https://www.ebay.co.uk/itm/307306874610"
     }
   ],
-  "area": "Lewisham",
-  "open_questions": [
-    "A 1980 photo of the fire damage is in an eBay auction listing (see sources). Copyright unknown, so it is not stored or shown here; find the photographer or a public-domain or permitted copy."
-  ]
+  "images": [
+    {
+      "file": "images/pins/st-johns-station-fire-1980.jpg",
+      "caption": "St John's station entrance buildings after the fire, 1980",
+      "credit": "Photo from a public eBay listing (photographer unknown)",
+      "publish": true
+    }
+  ],
+  "area": "Lewisham"
 }

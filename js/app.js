@@ -81,7 +81,7 @@
       .filter((im) => im.publish !== false)
       .map((im) => `<figure><img src="${escapeAttr(String(im.file || "").replace(/^\/+/, ""))}" alt="${escapeAttr(im.caption || e.title)}" loading="lazy">
         <figcaption>${escapeHtml(im.caption || "")}${im.date ? " (" + escapeHtml(im.date) + ")" : ""}
-        <span class="rights">${escapeHtml(im.rights || "")}</span></figcaption></figure>`)
+        <span class="rights">${escapeHtml(im.credit || im.rights || "")}</span></figcaption></figure>`)
       .join("");
 
     const timeline = (e.timeline || [])
