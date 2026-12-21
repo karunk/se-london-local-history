@@ -1,0 +1,35 @@
+{
+  "id": "st-johns-station-entrance-buildings",
+  "title": "St John's Station Entrance Buildings",
+  "area": "Lewisham",
+  "place": "",
+  "lat": 51.46914,
+  "lon": -0.02338,
+  "summary": "Damaged by fire. Picture taken in 1980.",
+  "timeline": [
+    {
+      "date": "1980",
+      "event": "Fire Damage",
+      "source": "1980-fire-damage",
+      "confidence": "Confirmed"
+    }
+  ],
+  "sources": [
+    {
+      "id": "ebay",
+      "citation": "photo auction",
+      "url": "https://www.ebay.co.uk/itm/307306874610?_trkparms=ni_actn%3Anav%7Cni_nt%3AOUTBID%7Cni_apos%3A5%7Cni_group%3Afalse%7Cni_sg%3A1%7Cni_pos%3A5%7Cni_st%3AREAD%7Cni_wh%3A1%7Cni_nid%3A896044994535%7Cni_nsid%3A307306874610%7Cni_et%3A1796678401000%7Cni_bn%3A1&_trksid=p2380424.m570.l5997",
+      "accessed": ""
+    }
+  ],
+  "images": [
+    {
+      "file": "/images/pins/s-l1600 (1).webp",
+      "caption": "Picture of fire damage",
+      "date": "",
+      "rights": "Public domain (published before 1900)",
+      "publish": false
+    }
+  ],
+  "open_questions": []
+}
