@@ -6,7 +6,7 @@
   "use strict";
 
   const CENTRE = [51.4705, -0.0255]; // between Deptford, Lewisham, Greenwich, Brockley and St Johns
-  const map = L.map("map", { zoomControl: true, maxZoom: 20 }).setView(CENTRE, 14);
+  const map = L.map("map", { zoomControl: true, maxZoom: 20, zoomSnap: 0.25 }).setView(CENTRE, 14);
 
   const modern = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 20,
@@ -128,6 +128,53 @@
       }
     })
     .catch((err) => console.error("Could not load entries:", err));
+
+  // ---- Study area: spotlight, view lock and "back to area" -----------------
+  // data/study-area.geojson outlines the five areas. Everything outside is
+  // greyed out, and the map can't be panned or zoomed far away from it.
+  map.createPane("spotlight");
+  map.getPane("spotlight").style.zIndex = 450; // above map layers, below pins and pop-ups
+  map.getPane("spotlight").style.pointerEvents = "none";
+
+  fetch("data/study-area.geojson")
+    .then((r) => r.json())
+    .then((geo) => {
+      const rings = geo.features
+        .filter((f) => f.geometry.type === "Polygon")
+        .map((f) => f.geometry.coordinates[0].map(([lon, lat]) => [lat, lon]));
+      const world = [[85, -180], [85, 180], [-85, 180], [-85, -180]];
+      L.polygon([world, ...rings], {
+        pane: "spotlight", interactive: false, stroke: false,
+        fillColor: "#3b342c", fillOpacity: 0.55,
+      }).addTo(map);
+      const outline = L.polygon(rings, {
+        pane: "spotlight", interactive: false, fill: false,
+        color: "#7a2e1d", weight: 2.5, dashArray: "8 6",
+      }).addTo(map);
+
+      const area = outline.getBounds();
+      const home = () => map.flyToBounds(area, { padding: [20, 20], duration: 0.8 });
+      map.setMinZoom(Math.max(map.getBoundsZoom(area) - 1, 12));
+      map.setMaxBounds(area.pad(0.35));
+      map.options.maxBoundsViscosity = 0.9;
+      if (!new URLSearchParams(location.hash.slice(1)).get("pin")) map.fitBounds(area, { padding: [20, 20] });
+
+      const HomeControl = L.Control.extend({
+        options: { position: "topleft" },
+        onAdd() {
+          const btn = L.DomUtil.create("button", "home-button leaflet-bar");
+          btn.type = "button";
+          btn.title = "Back to the study area";
+          btn.setAttribute("aria-label", "Back to the study area");
+          btn.textContent = "⌂";
+          L.DomEvent.disableClickPropagation(btn);
+          L.DomEvent.on(btn, "click", home);
+          return btn;
+        },
+      });
+      new HomeControl().addTo(map);
+    })
+    .catch((err) => console.error("Could not load study area:", err));
 
   // ---- Coordinates helper (for adding pins) --------------------------------
   // Right-click (or long-press on a phone) shows the latitude and longitude
