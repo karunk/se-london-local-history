@@ -112,3 +112,9 @@ dialog h1 { margin-top: 0; font-size: 1.5rem; }
 @media (max-width: 700px) {
   .details { top: auto; left: 0; right: 0; bottom: 0; width: 100%; max-width: none; max-height: 55vh; border-radius: 12px 12px 0 0; }
 }
+
+.coords .add-pin {
+  display: inline-block;
+  margin-top: 0.4rem;
+  font-weight: 600;
+}

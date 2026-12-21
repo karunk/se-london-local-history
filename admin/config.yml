@@ -58,7 +58,7 @@ collections:
         name: lat
         widget: number
         value_type: float
-        hint: "On the map, right-click (or long-press) a spot to get its latitude and longitude."
+        hint: "Easiest: on the map, right-click (or long-press) the spot and choose \"+ Add a pin here\", which fills this in."
       - { label: Longitude, name: lon, widget: number, value_type: float }
       - { label: Summary, name: summary, widget: text, hint: "Two or three sentences, using only facts cited in the timeline." }
       - label: Timeline

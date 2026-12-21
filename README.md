@@ -30,7 +30,7 @@ The editor at `/admin` is [Sveltia CMS](https://sveltiacms.app/), a Decap-compat
 
 Tips:
 
-- To get coordinates for a new pin, right-click (or long-press) the spot on the map.
+- To add a pin at a spot, right-click (or long-press) it on the map and choose **+ Add a pin here**. The editor opens in a new tab with the latitude and longitude filled in. The link only shows on localhost, or in a browser that has signed in at `/admin`; everyone else just sees the coordinates.
 - Every timeline item needs a source ID that matches a source in the same pin, and a confidence. `scripts/build_index.py` checks this (locally in the terminal running `dev.sh`, and online in the deploy job, which fails rather than publish a broken entry).
 - Keep images under about 500 KB (around 1200px on the long side). Tick "Show on the public map" only for public-domain images or ones used with permission.
 

@@ -219,12 +219,30 @@
   // ---- Coordinates helper (for adding pins) --------------------------------
   // Right-click (or long-press on a phone) shows the latitude and longitude
   // to paste into the editor.
+  // "Add a pin here" opens the editor's new-pin form with lat/lon filled in
+  // (Sveltia reads field values from the query string of a #/collections/<name>/new link).
+  // Only shown to editors: on localhost, or once this browser has signed in at /admin.
+  function canEdit() {
+    if (["localhost", "127.0.0.1"].includes(location.hostname)) return true;
+    try {
+      return !!localStorage.getItem("sveltia-cms.user");
+    } catch {
+      return false;
+    }
+  }
+
   map.on("contextmenu", (ev) => {
     const lat = ev.latlng.lat.toFixed(5);
     const lon = ev.latlng.lng.toFixed(5);
     L.popup()
       .setLatLng(ev.latlng)
-      .setContent(`<div class="coords">Latitude <code>${lat}</code><br>Longitude <code>${lon}</code></div>`)
+      .setContent(
+        `<div class="coords">Latitude <code>${lat}</code><br>Longitude <code>${lon}</code>` +
+          (canEdit()
+            ? `<br><a class="add-pin" href="admin/#/collections/pins/new?lat=${lat}&lon=${lon}" target="_blank" rel="noopener">+ Add a pin here</a>`
+            : "") +
+          `</div>`
+      )
       .openOn(map);
   });
 
