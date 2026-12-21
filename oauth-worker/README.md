@@ -1,6 +1,6 @@
 # Optional: GitHub login for other editors
 
-Not deployed. Today the editor uses "Sign In with Token" (see the main README). Set this up only if other people need to edit without creating tokens.
+Not deployed. Today the editor uses "Sign In Using Access Token" (see the main README). Set this up only if other people need to edit without creating tokens.
 
 The editor at `/admin` needs a GitHub login to save changes, and GitHub Pages can't run the small server step that login needs. This folder is a Cloudflare Worker (free plan) that does that step. The site itself stays on GitHub Pages.
 

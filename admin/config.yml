@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
 # Editor configuration (Sveltia CMS, which reads Decap-style config). See README "Editing pins".
 #
-# Online:  https://karunk.github.io/se-london-local-history/admin/  -> "Sign In with Token"
+# Online:  https://karunk.github.io/se-london-local-history/admin/  -> "Sign In Using Access Token"
 #          (a fine-grained GitHub token with Contents: read and write on this repo).
 #          Each save is a commit to main; the site redeploys in about a minute.
 # Locally: run scripts/dev.sh, open http://localhost:8000/admin/ in Chrome or Edge,

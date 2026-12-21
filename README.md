@@ -23,7 +23,7 @@ The editor at `/admin` is [Sveltia CMS](https://sveltiacms.app/), a Decap-compat
 **Online (any device):**
 
 1. Create a token once: GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token. Repository access: *Only select repositories* → `se-london-local-history`. Permissions: *Contents: Read and write*. Pick an expiry (e.g. 1 year) and copy the token.
-2. Open <https://karunk.github.io/se-london-local-history/admin/>, click **Sign In with Token** and paste it. The browser remembers it.
+2. Open <https://karunk.github.io/se-london-local-history/admin/>, click **Sign In Using Access Token** and paste it (not "Sign In with GitHub", which needs the optional login proxy). The browser remembers it.
 3. Each save is a commit to `main`; GitHub Actions rebuilds the site in about a minute. Run `git pull` on your Mac afterwards to get the changes locally.
 
 **Locally (Chrome or Edge):** with `scripts/dev.sh` running, open <http://localhost:8000/admin/>, choose **Work with Local Repository** and select the `LocalHistory` folder. Saves go straight to the files; commit and push with git as usual. (Safari and Firefox can't do this; use the online editor instead.)
