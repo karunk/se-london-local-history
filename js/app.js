@@ -101,6 +101,7 @@
   fitAttribution();
 
   // ---- Entries ------------------------------------------------------------
+  const SV_ICON = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="3.6" r="2.1" fill="currentColor"/><path d="M5.6 7.2c0-.9.7-1.6 1.6-1.6h1.6c.9 0 1.6.7 1.6 1.6v3H9.3V14H6.7v-3.8H5.6z" fill="currentColor"/></svg>';
   const CONF = { Confirmed: "confirmed", Likely: "likely", Lore: "lore" };
 
   function badge(c) {
@@ -138,6 +139,7 @@
         <p class="area">${escapeHtml(e.area || "")}${e.place ? ` <span class="place">· ${escapeHtml(e.place)}</span>` : ""}</p>
         <h2>${escapeHtml(e.title)}</h2>
         ${e.date || e.confidence ? `<p class="meta">${e.date ? `<time>${range(e.date)}</time>` : ""}${e.confidence ? badge(e.confidence) : ""}</p>` : ""}
+        <p class="entry-actions"><a class="chip-link" href="${streetViewUrl(e.lat, e.lon)}" target="_blank" rel="noopener">${SV_ICON} Street View</a></p>
       </header>
       <div class="entry-main">
         <p class="summary">${escapeHtml(e.summary || "")}</p>
@@ -341,6 +343,7 @@
       .setLatLng(ev.latlng)
       .setContent(
         `<div class="coords">Latitude <code>${lat}</code><br>Longitude <code>${lon}</code>` +
+          `<br><a class="street-view" href="${streetViewUrl(lat, lon)}" target="_blank" rel="noopener">${SV_ICON} Street View here</a>` +
           (canEdit()
             ? `<br><a class="add-pin" href="admin/#/collections/pins/new?lat=${lat}&lon=${lon}" target="_blank" rel="noopener">+ Add a pin here</a>`
             : "") +
@@ -364,6 +367,10 @@
   });
 
   // ---- helpers --------------------------------------------------------------
+  // Opens Google Street View at the nearest panorama, in a new tab (no API key needed).
+  function streetViewUrl(lat, lon) {
+    return `https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=${Number(lat).toFixed(6)},${Number(lon).toFixed(6)}`;
+  }
   function escapeHtml(s) {
     return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }

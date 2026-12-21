@@ -261,6 +261,14 @@ a:hover { color: var(--accent-ink); }
 .entry h2 { margin: 0; font-size: 26px; line-height: 1.15; font-weight: 600; letter-spacing: -.01em; }
 .entry .meta { display: flex; align-items: center; gap: 8px; margin: 10px 0 0; font: 13px/1.3 var(--sans); color: var(--ink-2); }
 .entry .meta time { font-weight: 600; font-variant-numeric: tabular-nums; }
+.entry-actions { margin: 12px 0 0; }
+.chip-link {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px;
+  font: 600 13px/1 var(--sans); text-decoration: none; color: var(--ink-2);
+  background: var(--card); border: 1px solid var(--line-strong);
+}
+.chip-link:hover { border-color: var(--accent); color: var(--accent); }
+.coords .street-view { display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; font-weight: 600; }
 .entry-main { padding: 8px 24px 28px; }
 .entry .summary { font-size: 17px; line-height: 1.6; margin: 8px 0 0; }
 .entry section { margin-top: 24px; }
