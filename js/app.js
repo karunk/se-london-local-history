@@ -55,9 +55,9 @@
 
   opacityInput.addEventListener("input", () => historic && historic.setOpacity(Number(opacityInput.value)));
 
-  const panel = document.getElementById("era-panel");
-  L.DomEvent.disableClickPropagation(panel);
-  L.DomEvent.disableScrollPropagation(panel);
+  const eraPanel = document.getElementById("era-panel");
+  L.DomEvent.disableClickPropagation(eraPanel);
+  L.DomEvent.disableScrollPropagation(eraPanel);
 
   const startEra = new URLSearchParams(location.hash.slice(1)).get("era") || "today";
   const startInput = options.querySelector(`input[value="${startEra}"]`) || options.querySelector("input");
@@ -74,7 +74,7 @@
 
   function popupHtml(e) {
     const sources = Object.fromEntries((e.sources || []).map((s, i) => [s.id, { ...s, n: i + 1 }]));
-    const ref = (id) => (sources[id] ? `<sup><a href="#src-${e.id}-${sources[id].n}">[${sources[id].n}]</a></sup>` : "");
+    const ref = (id) => (sources[id] ? `<sup><a href="#" data-src="src-${e.id}-${sources[id].n}">[${sources[id].n}]</a></sup>` : "");
 
     const images = (e.images || [])
       .filter((im) => im.publish !== false)
@@ -104,6 +104,51 @@
     </article>`;
   }
 
+  // Pin details open in a side panel (a bottom sheet on phones) rather than a
+  // map pop-up, so long entries can always be scrolled and never get cut off.
+  const panel = document.getElementById("details");
+  const panelBody = panel.querySelector(".details-body");
+  let selected = null;
+
+  function setPinInUrl(id) {
+    const p = new URLSearchParams(location.hash.slice(1));
+    if (id) p.set("pin", id); else p.delete("pin");
+    history.replaceState(null, "", "#" + p.toString());
+  }
+
+  function openEntry(e, marker) {
+    panelBody.innerHTML = popupHtml(e);
+    panelBody.scrollTop = 0;
+    panel.hidden = false;
+    if (selected) selected.getElement()?.classList.remove("selected");
+    selected = marker;
+    marker.getElement()?.classList.add("selected");
+    setPinInUrl(e.id);
+    // Keep the pin visible beside the panel.
+    const wide = window.matchMedia("(min-width: 701px)").matches;
+    map.panInside(marker.getLatLng(), wide
+      ? { paddingTopLeft: [panel.offsetWidth + 40, 40], paddingBottomRight: [230, 40] }
+      : { paddingTopLeft: [20, 80], paddingBottomRight: [20, panel.offsetHeight + 40] });
+  }
+
+  function closeEntry() {
+    panel.hidden = true;
+    if (selected) selected.getElement()?.classList.remove("selected");
+    selected = null;
+    setPinInUrl(null);
+  }
+
+  panel.querySelector(".details-close").addEventListener("click", closeEntry);
+  document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && !panel.hidden) closeEntry(); });
+  panelBody.addEventListener("click", (ev) => {
+    const a = ev.target.closest("a[data-src]");
+    if (!a) return;
+    ev.preventDefault();
+    document.getElementById(a.dataset.src)?.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  L.DomEvent.disableClickPropagation(panel);
+  L.DomEvent.disableScrollPropagation(panel);
+
   fetch("data/entries.json")
     .then((r) => {
       if (!r.ok) throw new Error("HTTP " + r.status);
@@ -112,19 +157,14 @@
     .then((entries) => {
       const markers = {};
       entries.forEach((e) => {
-        markers[e.id] = L.marker([e.lat, e.lon], { title: e.title, alt: e.title })
-          .bindPopup(popupHtml(e), { maxWidth: 360, minWidth: 260, maxHeight: 420, autoPanPadding: [20, 60] })
-          .on("popupopen", () => {
-            const p = new URLSearchParams(location.hash.slice(1));
-            p.set("pin", e.id);
-            history.replaceState(null, "", "#" + p.toString());
-          })
-          .addTo(map);
+        const m = L.marker([e.lat, e.lon], { title: e.title, alt: e.title }).addTo(map);
+        m.on("click", () => openEntry(e, m));
+        markers[e.id] = { m, e };
       });
       const pin = new URLSearchParams(location.hash.slice(1)).get("pin");
       if (pin && markers[pin]) {
-        map.setView(markers[pin].getLatLng(), 16);
-        markers[pin].openPopup();
+        map.setView(markers[pin].m.getLatLng(), 16);
+        openEntry(markers[pin].e, markers[pin].m);
       }
     })
     .catch((err) => console.error("Could not load entries:", err));
