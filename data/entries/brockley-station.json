@@ -1,40 +1,38 @@
 {
-  "id": "brockley-station",
   "title": "Brockley station",
-  "area": "Brockley",
-  "place": "Brockley, SE4",
+  "summary": "A station on the former London and Croydon Railway line (opened 1839). The station itself opened in 1871; its original buildings were demolished in the 1970s.",
+  "confidence": "Likely",
   "lat": 51.4645,
   "lon": -0.0369,
-  "summary": "A station on the former London and Croydon Railway line (opened 1839). The station itself opened in 1871; its original buildings were demolished in the 1970s.",
-  "timeline": [
-    {
-      "date": "1839",
-      "event": "The London and Croydon Railway opened the line through Brockley.",
-      "source": "wp-brockley",
-      "confidence": "Likely"
-    },
-    {
-      "date": "1871-03-06",
-      "event": "Brockley station opened.",
-      "source": "wp-brockley",
-      "confidence": "Likely"
-    },
-    {
-      "date": "1970/1979",
-      "event": "Original station buildings demolished in the 1970s.",
-      "source": "wp-brockley",
-      "confidence": "Likely"
-    }
-  ],
   "sources": [
     {
-      "id": "wp-brockley",
       "citation": "Wikipedia, 'Brockley railway station' (secondary source; primary references to be checked)",
       "url": "https://en.wikipedia.org/wiki/Brockley_railway_station",
       "accessed": "2026-12-21"
     }
   ],
-  "images": [],
+  "area": "Brockley",
+  "place": "Brockley, SE4",
+  "timeline": [
+    {
+      "date": "1839",
+      "event": "The London and Croydon Railway opened the line through Brockley.",
+      "source": 1,
+      "confidence": "Likely"
+    },
+    {
+      "date": "1871-03-06",
+      "event": "Brockley station opened.",
+      "source": 1,
+      "confidence": "Likely"
+    },
+    {
+      "date": "1970/1979",
+      "event": "Original station buildings demolished in the 1970s.",
+      "source": 1,
+      "confidence": "Likely"
+    }
+  ],
   "open_questions": [
     "Which company opened the station in 1871? Wikipedia does not say clearly.",
     "Confirm the 1871 opening date from a primary source."

@@ -20,19 +20,16 @@ Then open <http://localhost:8000>. `scripts/dev.sh` runs `scripts/serve.py`, a s
 
 The editor at `/admin` is [Sveltia CMS](https://sveltiacms.app/), a Decap-compatible editor configured in `admin/config.yml`. Each pin is one JSON file in `data/entries/`, and uploaded images go to `images/pins/`.
 
-**Online (any device):**
+**Online (any device):** open <https://karunk.github.io/se-london-local-history/admin/> and sign in (with GitHub, or **Sign In Using Access Token** with a fine-grained token that has *Contents: Read and write* on this repo). Each save is a commit to `main` on GitHub; the site rebuilds in about a minute. Run `git pull` on your Mac to get the change locally.
 
-1. Create a token once: GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token. Repository access: *Only select repositories* → `se-london-local-history`. Permissions: *Contents: Read and write*. Pick an expiry (e.g. 1 year) and copy the token.
-2. Open <https://karunk.github.io/se-london-local-history/admin/>, click **Sign In Using Access Token** and paste it (not "Sign In with GitHub", which needs the optional login proxy). The browser remembers it.
-3. Each save is a commit to `main`; GitHub Actions rebuilds the site in about a minute. Run `git pull` on your Mac afterwards to get the changes locally.
-
-**Locally (Chrome or Edge):** with `scripts/dev.sh` running, open <http://localhost:8000/admin/>, choose **Work with Local Repository** and select the `LocalHistory` folder. Saves go straight to the files; commit and push with git as usual. (Safari and Firefox can't do this; use the online editor instead.)
+**Signing in on localhost works the same way:** saves still go to GitHub, not to your local files, so `git pull` to see them on the local map. To save straight to your local files instead, open <http://localhost:8000/admin/> in Chrome or Edge, choose **Work with Local Repository** and select the `LocalHistory` folder; then commit and push with git as usual.
 
 Tips:
 
 - To add a pin at a spot, right-click (or long-press) it on the map and choose **+ Add a pin here**. The editor opens in a new tab with the latitude and longitude filled in. The link only shows on localhost, or in a browser that has signed in at `/admin`; everyone else just sees the coordinates.
-- Every timeline item needs a source ID that matches a source in the same pin, and a confidence. `scripts/build_index.py` checks this (locally in the terminal running `dev.sh`, and online in the deploy job, which fails rather than publish a broken entry).
-- Keep images under about 500 KB (around 1200px on the long side). Tick "Show on the public map" only for public-domain images or ones used with permission.
+- Only Title, Description and the location are required. The file name is made from the title.
+- `scripts/build_index.py` checks pins (in the terminal running `dev.sh`, and in the deploy job's log). A pin with no title or location is left off the map; anything else is only a warning, so one unfinished pin never stops the site from updating.
+- Keep images under about 500 KB (around 1200px on the long side). Tick "Show on the public map" only for public-domain images, your own photos, or ones used with permission. Unticked images are deleted from the published site by the deploy job, but they are still in the GitHub repo, which is public, so don't upload images you have no right to share at all.
 
 ## Hosting
 
@@ -66,54 +63,47 @@ scripts/serve.py, dev.sh   Local web server (dev.sh is the short way to start it
 
 The easiest way is the editor (see above). To add one by hand:
 
-1. Copy the template below to `data/entries/<id>.json`. The `id` must match the file name.
-2. Run `python3 scripts/build_index.py`. It checks that every timeline item cites a listed source and has a confidence rating, and that every image has a rights status.
-3. Reload the map. (`scripts/serve.py` runs step 2 for you on each reload.)
+1. Copy the template below to `data/entries/<name>.json`. The file name (lower case, hyphens) becomes the pin's id.
+2. Reload the map. (`scripts/serve.py` runs `scripts/build_index.py` on each reload; run it yourself to see warnings.)
+
+Only `title`, `summary`, `lat` and `lon` are required.
 
 ```json
 {
-  "id": "example-street-12",
   "title": "Short name of the place",
-  "area": "Deptford | Lewisham | Greenwich | Brockley | St Johns",
-  "place": "Street and postcode district, e.g. Deptford High Street, SE8",
+  "summary": "What happened here, in a few sentences.",
+  "date": "1871 or 1871-04-02 or 1713/1730 for a range",
+  "confidence": "Confirmed | Likely | Lore",
   "lat": 51.4790,
   "lon": -0.0260,
-  "summary": "Two or three sentences, using only facts cited in the timeline.",
-  "timeline": [
-    {
-      "date": "1871 or 1871-04-02 or 1713/1730 for a range",
-      "event": "What happened, and who was involved.",
-      "source": "census-1871",
-      "confidence": "Confirmed | Likely | Lore"
-    }
-  ],
   "sources": [
-    {
-      "id": "census-1871",
-      "citation": "1871 Census, RG10/xxx, folio x, page x",
-      "url": "optional link",
-      "accessed": "YYYY-MM-DD"
-    }
+    { "citation": "1871 Census, RG10/xxx, folio x, page x", "url": "optional link" }
   ],
   "images": [
     {
-      "file": "images/postcards/example.jpg",
+      "file": "images/pins/example.jpg",
       "caption": "What the image shows",
-      "date": "c.1905",
-      "rights": "Public domain (published before 1900) | With permission of ... | Unknown",
-      "publish": true
+      "rights": "Unknown | Public domain (published before 1900) | Public domain (other) | With permission (...) | My own photo",
+      "publish": false
     }
+  ],
+  "area": "Deptford | Lewisham | Greenwich | Brockley | St Johns",
+  "place": "Street and postcode district, e.g. Deptford High Street, SE8",
+  "timeline": [
+    { "date": "1871", "event": "What happened.", "source": 1, "confidence": "Confirmed" }
   ],
   "open_questions": ["Things we don't know yet."]
 }
 ```
+
+A timeline item's `source` is the number of a source in the `sources` list (1 for the first).
 
 ### Rules for entries
 
 - **Every fact has a source and a confidence.** *Confirmed*: primary or authoritative source (census, directory, OS map, LMA record, statutory listing). *Likely*: reliable secondary source not yet checked against a primary one (for example Wikipedia). *Lore*: community memory, unverified.
 - **Never guess.** Put unknowns in `open_questions`.
 - **No living people, private family records or home addresses.**
-- **Images**: only set `"publish": true` if the image is out of copyright or used with permission. Pre-1900 postcards are approved for publishing.
+- **Images**: only set `"publish": true` if the image is out of copyright, your own, or used with permission. Pre-1900 postcards are approved for publishing.
 - **Coordinates**: for listed buildings, convert the National Grid Reference in the Historic England entry to latitude and longitude (WGS84).
 
 ## Historic map layers

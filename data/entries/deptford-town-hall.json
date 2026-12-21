@@ -1,45 +1,42 @@
 {
-  "id": "deptford-town-hall",
   "title": "Former Deptford Town Hall",
-  "area": "Deptford / New Cross",
-  "place": "New Cross Road, SE14",
+  "summary": "Built 1903–07 (opened 1905) for the new Metropolitan Borough of Deptford, in an Edwardian Baroque style by Lanchester, Stewart and Rickards, with sculpture celebrating Deptford's naval and maritime links. Listed Grade II*.",
+  "confidence": "Confirmed",
   "lat": 51.47527,
   "lon": -0.03782,
-  "summary": "Built 1903–07 (opened 1905) for the new Metropolitan Borough of Deptford, in an Edwardian Baroque style by Lanchester, Stewart and Rickards, with sculpture celebrating Deptford's naval and maritime links. Listed Grade II*.",
-  "timeline": [
-    {
-      "date": "1892",
-      "event": "Site on New Cross Road acquired for public baths and washhouses.",
-      "source": "he-1193691",
-      "confidence": "Confirmed"
-    },
-    {
-      "date": "1900",
-      "event": "Metropolitan Borough of Deptford created under the London Government Act 1899.",
-      "source": "he-1193691",
-      "confidence": "Confirmed"
-    },
-    {
-      "date": "1902",
-      "event": "Design competition held, assessed by John Belcher.",
-      "source": "he-1193691",
-      "confidence": "Confirmed"
-    },
-    {
-      "date": "1905",
-      "event": "Town hall opened (building work 1903–07). Builder: HL Holloway of Deptford.",
-      "source": "he-1193691",
-      "confidence": "Confirmed"
-    }
-  ],
   "sources": [
     {
-      "id": "he-1193691",
       "citation": "Historic England, National Heritage List for England, entry 1193691: Former Deptford Town Hall (NGR TQ 36369 76971)",
       "url": "https://historicengland.org.uk/listing/the-list/list-entry/1193691",
       "accessed": "2026-12-21"
     }
   ],
-  "images": [],
-  "open_questions": []
+  "area": "Deptford / New Cross",
+  "place": "New Cross Road, SE14",
+  "timeline": [
+    {
+      "date": "1892",
+      "event": "Site on New Cross Road acquired for public baths and washhouses.",
+      "source": 1,
+      "confidence": "Confirmed"
+    },
+    {
+      "date": "1900",
+      "event": "Metropolitan Borough of Deptford created under the London Government Act 1899.",
+      "source": 1,
+      "confidence": "Confirmed"
+    },
+    {
+      "date": "1902",
+      "event": "Design competition held, assessed by John Belcher.",
+      "source": 1,
+      "confidence": "Confirmed"
+    },
+    {
+      "date": "1905",
+      "event": "Town hall opened (building work 1903–07). Builder: HL Holloway of Deptford.",
+      "source": 1,
+      "confidence": "Confirmed"
+    }
+  ]
 }

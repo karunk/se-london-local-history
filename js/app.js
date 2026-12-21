@@ -73,12 +73,13 @@
   }
 
   function popupHtml(e) {
-    const sources = Object.fromEntries((e.sources || []).map((s, i) => [s.id, { ...s, n: i + 1 }]));
-    const ref = (id) => (sources[id] ? `<sup><a href="#" data-src="src-${e.id}-${sources[id].n}">[${sources[id].n}]</a></sup>` : "");
+    // Timeline items cite a source by its number in the list (1 = first).
+    const nSources = (e.sources || []).length;
+    const ref = (n) => (Number.isInteger(n) && n >= 1 && n <= nSources ? `<sup><a href="#" data-src="src-${e.id}-${n}">[${n}]</a></sup>` : "");
 
     const images = (e.images || [])
       .filter((im) => im.publish !== false)
-      .map((im) => `<figure><img src="${escapeAttr(im.file)}" alt="${escapeAttr(im.caption || e.title)}" loading="lazy">
+      .map((im) => `<figure><img src="${escapeAttr(String(im.file || "").replace(/^\/+/, ""))}" alt="${escapeAttr(im.caption || e.title)}" loading="lazy">
         <figcaption>${escapeHtml(im.caption || "")}${im.date ? " (" + escapeHtml(im.date) + ")" : ""}
         <span class="rights">${escapeHtml(im.rights || "")}</span></figcaption></figure>`)
       .join("");
@@ -97,6 +98,7 @@
       <p class="area">${escapeHtml(e.area || "")}${e.place ? " · " + escapeHtml(e.place) : ""}</p>
       <h2>${escapeHtml(e.title)}</h2>
       ${images}
+      ${e.date || e.confidence ? `<p class="meta">${e.date ? `<time>${escapeHtml(String(e.date).replace("/", "–"))}</time> ` : ""}${e.confidence ? badge(e.confidence) : ""}</p>` : ""}
       <p>${escapeHtml(e.summary || "")}</p>
       ${timeline ? `<h3>Timeline</h3><ol class="timeline">${timeline}</ol>` : ""}
       ${questions ? `<h3>Open questions</h3><ul>${questions}</ul>` : ""}

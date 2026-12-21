@@ -26,6 +26,8 @@ jobs:
           python-version: "3.12"
       - run: python3 scripts/build_index.py
       - run: python3 scripts/build_georef.py
+      - name: Keep images not ticked "Show on the public map" out of the published site
+        run: python3 scripts/build_index.py --unpublished-images | while read -r f; do rm -f -- "$f"; done
       - name: Leave tooling out of the published site
         run: rm -rf oauth-worker scripts .github
       - uses: actions/configure-pages@v5

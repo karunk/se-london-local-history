@@ -22,20 +22,28 @@ display_url: https://karunk.github.io/se-london-local-history/
 
 media_folder: images/pins
 public_folder: images/pins
+# Uploaded images get tidy file names (lower case, hyphens, no spaces).
+media_libraries:
+  default:
+    config:
+      slugify_filename: true
 
 collections:
   - name: pins
     label: Pins
     label_singular: Pin
-    description: One place on the map. Every timeline item must cite one of the sources listed below it.
+    description: >-
+      One place on the map. Only Title, Description and the location are required.
+      Add where the information came from under Sources.
     folder: data/entries
     extension: json
     format: json
     create: true
     identifier_field: title
-    slug: "{{fields.id}}"
-    summary: "{{title}} ({{area}})"
-    sortable_fields: [title, area]
+    # The file name comes from the title, e.g. "St Paul's Church" -> st-pauls-church.json
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    sortable_fields: [title, area, date]
     view_filters:
       - { label: Deptford, field: area, pattern: Deptford }
       - { label: Lewisham, field: area, pattern: Lewisham }
@@ -43,66 +51,84 @@ collections:
       - { label: Brockley, field: area, pattern: Brockley }
       - { label: St Johns, field: area, pattern: St Johns }
     fields:
-      - label: ID
-        name: id
+      - { label: Title, name: title, widget: string, hint: "e.g. St John's Station" }
+      - label: Description
+        name: summary
+        widget: text
+        hint: "What happened here, in a few sentences."
+      - label: Date
+        name: date
         widget: string
-        hint: "Short name in lower case with hyphens, e.g. deptford-high-street-12. It becomes the file name, so don't change it later."
-        pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', "Lower-case letters, numbers and hyphens only"]
-      - { label: Title, name: title, widget: string }
-      - label: Area
-        name: area
+        required: false
+        hint: "When it happened: 1980, 1980-06-14, or a range like 1713/1730."
+        pattern: ['^\d{4}(-\d{2}(-\d{2})?)?(/\d{4}(-\d{2}(-\d{2})?)?)?$', "Use YYYY, YYYY-MM-DD or YYYY/YYYY"]
+      - label: How sure are you?
+        name: confidence
         widget: select
-        options: [Deptford, Lewisham, Greenwich, Brockley, St Johns, "Deptford / New Cross"]
-      - { label: Place, name: place, widget: string, required: false, hint: "Street and postcode district, e.g. Deptford High Street, SE8. Never a private home address." }
+        default: Likely
+        options:
+          - { label: "Confirmed (a primary source says so)", value: Confirmed }
+          - { label: "Likely (a good secondary source)", value: Likely }
+          - { label: "Lore (local memory, unverified)", value: Lore }
       - label: Latitude
         name: lat
         widget: number
         value_type: float
-        hint: "Easiest: on the map, right-click (or long-press) the spot and choose \"+ Add a pin here\", which fills this in."
+        hint: "Filled in for you when you use \"+ Add a pin here\" on the map."
       - { label: Longitude, name: lon, widget: number, value_type: float }
-      - { label: Summary, name: summary, widget: text, hint: "Two or three sentences, using only facts cited in the timeline." }
-      - label: Timeline
-        name: timeline
-        widget: list
-        summary: "{{fields.date}}: {{fields.event}}"
-        fields:
-          - label: Date
-            name: date
-            widget: string
-            hint: "YYYY, YYYY-MM-DD, or a range like 1713/1730"
-            pattern: ['^\d{4}(-\d{2}(-\d{2})?)?(/\d{4}(-\d{2}(-\d{2})?)?)?$', "Use YYYY, YYYY-MM-DD or YYYY/YYYY"]
-          - { label: What happened, name: event, widget: text }
-          - { label: Source ID, name: source, widget: string, hint: "The ID of one of the sources below, e.g. census-1871" }
-          - { label: Confidence, name: confidence, widget: select, options: [Confirmed, Likely, Lore] }
       - label: Sources
         name: sources
         widget: list
-        summary: "{{fields.id}}: {{fields.citation}}"
+        required: false
+        summary: "{{fields.citation}}"
+        hint: "Where the information came from: a book, census, map, newspaper or web page."
         fields:
-          - { label: Source ID, name: id, widget: string, hint: "Short label used by timeline items, e.g. census-1871" }
-          - { label: Citation, name: citation, widget: text, hint: "Full reference, e.g. 1871 Census, RG10/xxx, folio x, page x" }
+          - { label: Source, name: citation, widget: string, hint: "e.g. 1871 Census, RG10/xxx; or Historic England list entry 1080003" }
           - { label: Link, name: url, widget: string, required: false }
-          - { label: Accessed, name: accessed, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
       - label: Images
         name: images
         widget: list
         required: false
         summary: "{{fields.caption}}"
         fields:
-          - { label: Image, name: file, widget: image, hint: "JPEG, about 1200px on the long side and under 500 KB." }
-          - { label: Caption, name: caption, widget: string }
-          - { label: Date, name: date, widget: string, required: false, hint: "e.g. c.1905" }
+          - { label: Image, name: file, widget: image, hint: "About 1200px on the long side and under 500 KB." }
+          - { label: Caption, name: caption, widget: string, required: false }
           - label: Rights
             name: rights
             widget: select
+            default: "Unknown"
             options:
+              - "Unknown"
               - "Public domain (published before 1900)"
               - "Public domain (other)"
               - "With permission (say whose in the caption)"
-              - "Unknown"
-          - { label: Show on the public map, name: publish, widget: boolean, default: false, hint: "Only for public-domain images or ones used with permission." }
+              - "My own photo"
+          - { label: Show on the public map, name: publish, widget: boolean, default: false, hint: "Only tick this for public-domain images, your own photos, or ones used with permission. Unticked images are kept out of the public site." }
+
+      # ---- Optional extras, folded away ----
+      - label: Area
+        name: area
+        widget: select
+        required: false
+        options: [Deptford, Lewisham, Greenwich, Brockley, St Johns, "Deptford / New Cross"]
+      - { label: Place, name: place, widget: string, required: false, hint: "Street and postcode district, e.g. Deptford High Street, SE8. Never a private home address." }
+      - label: Timeline (for places with several dates)
+        name: timeline
+        widget: list
+        required: false
+        collapsed: true
+        summary: "{{fields.date}}: {{fields.event}}"
+        fields:
+          - label: Date
+            name: date
+            widget: string
+            pattern: ['^\d{4}(-\d{2}(-\d{2})?)?(/\d{4}(-\d{2}(-\d{2})?)?)?$', "Use YYYY, YYYY-MM-DD or YYYY/YYYY"]
+          - { label: What happened, name: event, widget: text }
+          - { label: Source number, name: source, widget: number, value_type: int, required: false, min: 1, hint: "Which source in the list above: 1 for the first, 2 for the second." }
+          - { label: How sure?, name: confidence, widget: select, required: false, options: [Confirmed, Likely, Lore] }
       - label: Open questions
         name: open_questions
         widget: list
         required: false
+        collapsed: true
         field: { label: Question, name: question, widget: string }
