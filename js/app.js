@@ -102,6 +102,7 @@
 
   // ---- Entries ------------------------------------------------------------
   const SV_ICON = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="3.6" r="2.1" fill="currentColor"/><path d="M5.6 7.2c0-.9.7-1.6 1.6-1.6h1.6c.9 0 1.6.7 1.6 1.6v3H9.3V14H6.7v-3.8H5.6z" fill="currentColor"/></svg>';
+  const EDIT_ICON = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10.8 2.4l2.8 2.8-7.9 7.9-3.4.6.6-3.4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
   const CONF = { Confirmed: "confirmed", Likely: "likely", Lore: "lore" };
 
   function badge(c) {
@@ -139,7 +140,7 @@
         <p class="area">${escapeHtml(e.area || "")}${e.place ? ` <span class="place">· ${escapeHtml(e.place)}</span>` : ""}</p>
         <h2>${escapeHtml(e.title)}</h2>
         ${e.date || e.confidence ? `<p class="meta">${e.date ? `<time>${range(e.date)}</time>` : ""}${e.confidence ? badge(e.confidence) : ""}</p>` : ""}
-        <p class="entry-actions"><a class="chip-link" href="${streetViewUrl(e.lat, e.lon)}" target="_blank" rel="noopener">${SV_ICON} Street View</a></p>
+        <p class="entry-actions"><a class="chip-link" href="${streetViewUrl(e.lat, e.lon)}" target="_blank" rel="noopener">${SV_ICON} Street View</a>${canEdit() ? ` <a class="chip-link edit-pin" href="admin/#/collections/pins/entries/${encodeURIComponent(e.id)}" target="_blank" rel="noopener">${EDIT_ICON} Edit this pin</a>` : ""}</p>
       </header>
       <div class="entry-main">
         <p class="summary">${escapeHtml(e.summary || "")}</p>
