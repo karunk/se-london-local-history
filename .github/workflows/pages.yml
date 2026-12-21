@@ -1,0 +1,36 @@
+# Builds data/entries.json from data/entries/*.json and publishes the site
+# to GitHub Pages on every push to main (including saves from the /admin editor).
+# Enable it in the repo: Settings → Pages → Source: GitHub Actions.
+name: Deploy site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 scripts/build_index.py
+      - run: python3 scripts/build_georef.py
+      - name: Leave tooling out of the published site
+        run: rm -rf node_modules oauth-worker scripts .github package.json package-lock.json
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4

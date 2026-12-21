@@ -8,10 +8,29 @@ It's a plain static site: HTML, CSS and JavaScript with [Leaflet](https://leafle
 
 ```bash
 cd ~/Projects/LocalHistory
-python3 -m http.server 8000
+scripts/dev.sh
 ```
 
-Then open <http://localhost:8000>. (Opening `index.html` straight from disk won't load the pins, because browsers block `fetch` on `file://`.)
+- Map: <http://localhost:8000>
+- Editor: <http://localhost:8000/admin/> (click **Login**; locally there's no password)
+
+`scripts/dev.sh` starts two things: `scripts/serve.py`, a small web server that rebuilds `data/entries.json` from the entry files on every page load, and `decap-server`, which lets the editor save straight to files on disk. It needs Node.js, installed for your user in `~/.local/node` (add `export PATH="$HOME/.local/node/bin:$PATH"` to `~/.zshrc` to use `node` and `npm` in your own terminal). Ctrl-C stops both.
+
+To view the map without the editor: `python3 scripts/serve.py`.
+
+## Editing pins
+
+The editor at `/admin` is [Decap CMS](https://decapcms.org/), configured in `admin/config.yml`. Each pin is one JSON file in `data/entries/`, and uploaded images go to `images/pins/`. Locally, saving writes the files and you commit them with git. Once the site is hosted, saving commits to GitHub and the site redeploys.
+
+- To get coordinates for a new pin, right-click (or long-press) the spot on the map.
+- Every timeline item needs a source ID that matches a source in the same pin, and a confidence. `scripts/build_index.py` checks this; problems are printed in the terminal running `dev.sh`, and the map keeps showing the last good data.
+- Keep images under about 500 KB (around 1200px on the long side). Tick "Show on the public map" only for public-domain images or ones used with permission.
+
+### Hosting (not set up yet)
+
+- `.github/workflows/pages.yml` builds `data/entries.json` and publishes the site to GitHub Pages on every push to `main`.
+- `oauth-worker/` is the small Cloudflare Worker the hosted editor needs for GitHub login. Its README has the setup steps.
+- Then set `repo` and `base_url` in `admin/config.yml`.
 
 ## Layout
 
@@ -25,17 +44,23 @@ js/layers.js               Historic OS map layers (National Library of Scotland)
 js/app.js                  Map, pins and pop-ups
 data/georef/               1914 and 1938 sheet georeferencing (see below)
 data/entries/*.json        One file per place: the source of truth
-data/entries.json          Generated from data/entries/ by scripts/build_index.py
+data/entries.json          Generated from data/entries/ (not committed)
+admin/                     Decap CMS editor (config.yml defines the pin form)
+images/pins/               Images uploaded through the editor
+oauth-worker/              GitHub login proxy for the hosted editor (not deployed)
 images/postcards/          Postcard scans for pop-ups
 scripts/build_index.py     Validates entries and builds data/entries.json
 scripts/build_georef.py    Builds data/georef/<layer>.json from sheets.json
+scripts/serve.py, dev.sh   Local server, and server + editor backend together
 ```
 
 ## Adding an entry
 
+The easiest way is the editor (see above). To add one by hand:
+
 1. Copy the template below to `data/entries/<id>.json`. The `id` must match the file name.
 2. Run `python3 scripts/build_index.py`. It checks that every timeline item cites a listed source and has a confidence rating, and that every image has a rights status.
-3. Reload the map.
+3. Reload the map. (`scripts/serve.py` runs step 2 for you on each reload.)
 
 ```json
 {

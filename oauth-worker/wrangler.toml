@@ -1,0 +1,6 @@
+name = "local-history-decap-oauth"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://OWNER.github.io"   # TODO: the site's origin

@@ -129,6 +129,18 @@
     })
     .catch((err) => console.error("Could not load entries:", err));
 
+  // ---- Coordinates helper (for adding pins) --------------------------------
+  // Right-click (or long-press on a phone) shows the latitude and longitude
+  // to paste into the editor.
+  map.on("contextmenu", (ev) => {
+    const lat = ev.latlng.lat.toFixed(5);
+    const lon = ev.latlng.lng.toFixed(5);
+    L.popup()
+      .setLatLng(ev.latlng)
+      .setContent(`<div class="coords">Latitude <code>${lat}</code><br>Longitude <code>${lon}</code></div>`)
+      .openOn(map);
+  });
+
   // ---- Welcome dialog -----------------------------------------------------
   const dlg = document.getElementById("welcome");
   document.getElementById("close-welcome").addEventListener("click", () => dlg.close());

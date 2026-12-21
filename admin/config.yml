@@ -1,0 +1,110 @@
+# Decap CMS configuration. See README "Editing pins".
+#
+# Locally: run scripts/dev.sh, then open http://localhost:8000/admin/
+# (local_backend makes Decap save straight to files on disk via decap-server).
+#
+# Hosted: fill in repo and base_url below once the GitHub repo and the
+# OAuth proxy (Cloudflare Worker) exist.
+backend:
+  name: github
+  repo: OWNER/REPO            # TODO: your GitHub repo, e.g. karun/se-london-local-history
+  branch: main
+  # base_url: https://YOUR-WORKER.workers.dev   # TODO: OAuth proxy URL
+  commit_messages:
+    create: "Add pin: {{slug}}"
+    update: "Update pin: {{slug}}"
+    delete: "Delete pin: {{slug}}"
+    uploadMedia: "Upload image: {{path}}"
+    deleteMedia: "Delete image: {{path}}"
+
+local_backend: true
+
+site_url: http://localhost:8000
+display_url: http://localhost:8000
+
+media_folder: images/pins
+public_folder: images/pins
+
+collections:
+  - name: pins
+    label: Pins
+    label_singular: Pin
+    description: One place on the map. Every timeline item must cite one of the sources listed below it.
+    folder: data/entries
+    extension: json
+    format: json
+    create: true
+    identifier_field: title
+    slug: "{{fields.id}}"
+    summary: "{{title}} ({{area}})"
+    sortable_fields: [title, area]
+    view_filters:
+      - { label: Deptford, field: area, pattern: Deptford }
+      - { label: Lewisham, field: area, pattern: Lewisham }
+      - { label: Greenwich, field: area, pattern: Greenwich }
+      - { label: Brockley, field: area, pattern: Brockley }
+      - { label: St Johns, field: area, pattern: St Johns }
+    fields:
+      - label: ID
+        name: id
+        widget: string
+        hint: "Short name in lower case with hyphens, e.g. deptford-high-street-12. It becomes the file name, so don't change it later."
+        pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', "Lower-case letters, numbers and hyphens only"]
+      - { label: Title, name: title, widget: string }
+      - label: Area
+        name: area
+        widget: select
+        options: [Deptford, Lewisham, Greenwich, Brockley, St Johns, "Deptford / New Cross"]
+      - { label: Place, name: place, widget: string, required: false, hint: "Street and postcode district, e.g. Deptford High Street, SE8. Never a private home address." }
+      - label: Latitude
+        name: lat
+        widget: number
+        value_type: float
+        hint: "On the map, right-click (or long-press) a spot to get its latitude and longitude."
+      - { label: Longitude, name: lon, widget: number, value_type: float }
+      - { label: Summary, name: summary, widget: text, hint: "Two or three sentences, using only facts cited in the timeline." }
+      - label: Timeline
+        name: timeline
+        widget: list
+        summary: "{{fields.date}}: {{fields.event}}"
+        fields:
+          - label: Date
+            name: date
+            widget: string
+            hint: "YYYY, YYYY-MM-DD, or a range like 1713/1730"
+            pattern: ['^\d{4}(-\d{2}(-\d{2})?)?(/\d{4}(-\d{2}(-\d{2})?)?)?$', "Use YYYY, YYYY-MM-DD or YYYY/YYYY"]
+          - { label: What happened, name: event, widget: text }
+          - { label: Source ID, name: source, widget: string, hint: "The ID of one of the sources below, e.g. census-1871" }
+          - { label: Confidence, name: confidence, widget: select, options: [Confirmed, Likely, Lore] }
+      - label: Sources
+        name: sources
+        widget: list
+        summary: "{{fields.id}}: {{fields.citation}}"
+        fields:
+          - { label: Source ID, name: id, widget: string, hint: "Short label used by timeline items, e.g. census-1871" }
+          - { label: Citation, name: citation, widget: text, hint: "Full reference, e.g. 1871 Census, RG10/xxx, folio x, page x" }
+          - { label: Link, name: url, widget: string, required: false }
+          - { label: Accessed, name: accessed, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
+      - label: Images
+        name: images
+        widget: list
+        required: false
+        summary: "{{fields.caption}}"
+        fields:
+          - { label: Image, name: file, widget: image, hint: "JPEG, about 1200px on the long side and under 500 KB." }
+          - { label: Caption, name: caption, widget: string }
+          - { label: Date, name: date, widget: string, required: false, hint: "e.g. c.1905" }
+          - label: Rights
+            name: rights
+            widget: select
+            options:
+              - "Public domain (published before 1900)"
+              - "Public domain (other)"
+              - "With permission (say whose in the caption)"
+              - "Unknown"
+          - { label: Show on the public map, name: publish, widget: boolean, default: false, hint: "Only for public-domain images or ones used with permission." }
+      - label: Open questions
+        name: open_questions
+        widget: list
+        required: false
+        field: { label: Question, name: question, widget: string }

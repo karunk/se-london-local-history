@@ -7,12 +7,32 @@
   "lon": -0.02442,
   "summary": "A Grade I listed English Baroque parish church designed by Thomas Archer, built 1713–30. Historic England describes it as a large and magnificent church in a strongly modelled Classical style, raised on a stone terrace with a crypt below.",
   "timeline": [
-    { "date": "1713/1730", "event": "Built to designs by Thomas Archer.", "source": "he-1080003", "confidence": "Confirmed" },
-    { "date": "1856", "event": "Restored by J Whichcord (further restorations in the 20th century).", "source": "he-1080003", "confidence": "Confirmed" },
-    { "date": "1950-07-05", "event": "First listed, now at Grade I.", "source": "he-1080003", "confidence": "Confirmed" }
+    {
+      "date": "1713/1730",
+      "event": "Built to designs by Thomas Archer.",
+      "source": "he-1080003",
+      "confidence": "Confirmed"
+    },
+    {
+      "date": "1856",
+      "event": "Restored by J Whichcord (further restorations in the 20th century).",
+      "source": "he-1080003",
+      "confidence": "Confirmed"
+    },
+    {
+      "date": "1950-07-05",
+      "event": "First listed, now at Grade I.",
+      "source": "he-1080003",
+      "confidence": "Confirmed"
+    }
   ],
   "sources": [
-    { "id": "he-1080003", "citation": "Historic England, National Heritage List for England, entry 1080003: Church of St Paul (NGR TQ 37286 77480)", "url": "https://historicengland.org.uk/listing/the-list/list-entry/1080003", "accessed": "2026-12-21" }
+    {
+      "id": "he-1080003",
+      "citation": "Historic England, National Heritage List for England, entry 1080003: Church of St Paul (NGR TQ 37286 77480)",
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1080003",
+      "accessed": "2026-12-21"
+    }
   ],
   "images": [],
   "open_questions": []

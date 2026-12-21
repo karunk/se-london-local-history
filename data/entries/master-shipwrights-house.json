@@ -7,12 +7,32 @@
   "lon": -0.02522,
   "summary": "Built in 1708 as the residence of the Master Shipwright of the Royal Naval Dockyard at Deptford, with views across the whole dockyard. Listed Grade II*.",
   "timeline": [
-    { "date": "1708", "event": "Built as the Master Shipwright's residence, probably designed by Joseph Allin (Master Shipwright from 1705).", "source": "he-1213984", "confidence": "Confirmed" },
-    { "date": "1710", "event": "Single-storey range added to the north-east.", "source": "he-1213984", "confidence": "Confirmed" },
-    { "date": "1805/1809", "event": "House and range remodelled c.1805–9, with a two-storey extension in 1809.", "source": "he-1213984", "confidence": "Confirmed" }
+    {
+      "date": "1708",
+      "event": "Built as the Master Shipwright's residence, probably designed by Joseph Allin (Master Shipwright from 1705).",
+      "source": "he-1213984",
+      "confidence": "Confirmed"
+    },
+    {
+      "date": "1710",
+      "event": "Single-storey range added to the north-east.",
+      "source": "he-1213984",
+      "confidence": "Confirmed"
+    },
+    {
+      "date": "1805/1809",
+      "event": "House and range remodelled c.1805–9, with a two-storey extension in 1809.",
+      "source": "he-1213984",
+      "confidence": "Confirmed"
+    }
   ],
   "sources": [
-    { "id": "he-1213984", "citation": "Historic England, National Heritage List for England, entry 1213984: Former Master Shipwright's House at Royal Dockyard, Deptford (NGR TQ 37213 78123)", "url": "https://historicengland.org.uk/listing/the-list/list-entry/1213984", "accessed": "2026-12-21" }
+    {
+      "id": "he-1213984",
+      "citation": "Historic England, National Heritage List for England, entry 1213984: Former Master Shipwright's House at Royal Dockyard, Deptford (NGR TQ 37213 78123)",
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1213984",
+      "accessed": "2026-12-21"
+    }
   ],
   "images": [],
   "open_questions": []
