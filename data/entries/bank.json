@@ -1,0 +1,21 @@
+{
+  "title": "Bank",
+  "summary": "Bank Building",
+  "date": "",
+  "confidence": "Confirmed",
+  "lat": 51.46979,
+  "lon": -0.02786,
+  "sources": [],
+  "images": [
+    {
+      "file": "/images/pins/img_3857.jpeg",
+      "caption": "",
+      "credit": "",
+      "publish": true
+    }
+  ],
+  "area": "",
+  "place": "",
+  "timeline": [],
+  "open_questions": []
+}
