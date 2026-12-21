@@ -28,6 +28,11 @@ jobs:
       - run: python3 scripts/build_georef.py
       - name: Keep images not ticked "Show on the public map" out of the published site
         run: python3 scripts/build_index.py --unpublished-images | while read -r f; do rm -f -- "$f"; done
+      - name: Add a version to script and style links so phones don't keep old copies
+        run: |
+          v="${GITHUB_SHA::7}"
+          sed -i "s#css/style.css\"#css/style.css?v=$v\"#; s#js/main.js\"#js/main.js?v=$v\"#" index.html about.html research-your-house.html
+          sed -i "s#\"./layers.js\"#\"./layers.js?v=$v\"#; s#\"./app.js\"#\"./app.js?v=$v\"#" js/main.js
       - name: Leave tooling out of the published site
         run: rm -rf oauth-worker scripts .github
       - uses: actions/configure-pages@v5

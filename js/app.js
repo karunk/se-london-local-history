@@ -141,6 +141,8 @@
   }
 
   panel.querySelector(".details-close").addEventListener("click", closeEntry);
+  // Tapping the map away from a pin also closes the panel.
+  map.on("click", () => { if (!panel.hidden) closeEntry(); });
   document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && !panel.hidden) closeEntry(); });
   panelBody.addEventListener("click", (ev) => {
     const a = ev.target.closest("a[data-src]");
