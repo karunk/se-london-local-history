@@ -1,0 +1,27 @@
+{
+  "title": "Loampit Vale",
+  "summary": "Loampit Vale",
+  "date": "",
+  "confidence": "Likely",
+  "lat": 51.46743,
+  "lon": -0.02269,
+  "sources": [],
+  "images": [
+    {
+      "file": "/images/pins/939671221_29460740250257660_6901320499935316261_n.jpg",
+      "caption": "Loampit Vale, Lewisham",
+      "credit": "",
+      "publish": true
+    },
+    {
+      "file": "/images/pins/939601906_29461114753553543_2422476909224598387_n.jpg",
+      "caption": "",
+      "credit": "",
+      "publish": true
+    }
+  ],
+  "area": "",
+  "place": "",
+  "timeline": [],
+  "open_questions": []
+}
