@@ -79,7 +79,7 @@
 
     const images = (e.images || [])
       .filter((im) => im.publish !== false)
-      .map((im) => `<figure><img src="${escapeAttr(String(im.file || "").replace(/^\/+/, ""))}" alt="${escapeAttr(im.caption || e.title)}" loading="lazy">
+      .map((im) => `<figure><img src="${escapeAttr(String(im.file || "").replace(/^\/+/, ""))}" alt="${escapeAttr(im.caption || e.title)}">
         <figcaption>${escapeHtml(im.caption || "")}${im.date ? " (" + escapeHtml(im.date) + ")" : ""}
         <span class="rights">${escapeHtml(im.credit || im.rights || "")}</span></figcaption></figure>`)
       .join("");
