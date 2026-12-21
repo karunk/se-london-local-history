@@ -11,13 +11,8 @@
       "url": "https://www.ebay.co.uk/itm/307306874610"
     }
   ],
-  "images": [
-    {
-      "file": "images/pins/st-johns-station-fire-1980.webp",
-      "caption": "Picture of fire damage",
-      "rights": "Unknown",
-      "publish": false
-    }
-  ],
-  "area": "Lewisham"
+  "area": "Lewisham",
+  "open_questions": [
+    "A 1980 photo of the fire damage is in an eBay auction listing (see sources). Copyright unknown, so it is not stored or shown here; find the photographer or a public-domain or permitted copy."
+  ]
 }
