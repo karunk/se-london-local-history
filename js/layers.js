@@ -4,12 +4,15 @@
 // Layer index: https://maps.nls.uk/guides/georeferencing/layers-list/
 // Viewer to compare layers: https://maps.nls.uk/geo/explore/
 //
+// Layers with 'annotation' are NLS sheet scans we georeferenced ourselves
+// (see data/georef/sheets.json); they are drawn with the Allmaps Leaflet plugin.
+//
 // maxNativeZoom is the deepest zoom NLS serves for the layer; Leaflet enlarges tiles beyond that.
 
-const NLS_ATTRIBUTION =
+window.NLS_ATTRIBUTION =
   'Historic map: <a href="https://maps.nls.uk/">Reproduced with the permission of the National Library of Scotland</a> (CC-BY)';
 
-const HISTORIC_LAYERS = [
+window.HISTORIC_LAYERS = [
   {
     id: "os-1850",
     label: "1848–1851",
@@ -32,11 +35,16 @@ const HISTORIC_LAYERS = [
     maxNativeZoom: 20,
   },
   {
-    id: "os-1900",
-    label: "1888–1913",
-    title: "OS Six Inch (1:10,560), 2nd edition and revisions, 1888–1913",
-    url: "https://mapseries-tilesets.s3.amazonaws.com/os/6inchsecond/{z}/{x}/{y}.png",
-    maxNativeZoom: 17,
+    id: "os-1914",
+    label: "1914",
+    title: "OS 25 inch London, revised 1914, published 1916 (sheets stitched for this site)",
+    annotation: "data/georef/os-1914.json",
+  },
+  {
+    id: "os-1938",
+    label: "1938",
+    title: "OS six inch London, 1913–14 revision with additions in 1938, published c.1946 (sheets stitched for this site)",
+    annotation: "data/georef/os-1938.json",
   },
   {
     id: "os-1950",

@@ -2,7 +2,7 @@
 
 An open, citable map of local history for Deptford, Lewisham, Greenwich, Brockley and St Johns.
 
-It's a plain static site: HTML, CSS and JavaScript with [Leaflet](https://leafletjs.com/). There's no build step and no backend.
+It's a plain static site: HTML, CSS and JavaScript with [Leaflet](https://leafletjs.com/) and [Allmaps](https://allmaps.org/), loaded from CDNs. There's no build step and no backend.
 
 ## Run it locally
 
@@ -20,12 +20,15 @@ index.html                 Full-screen map, welcome dialog, historic layer switc
 about.html                 Project introduction and About me (placeholders to fill in)
 research-your-house.html   Step-by-step guide for researching a house in the area
 css/style.css
-js/layers.js               Historic OS map layers (National Library of Scotland tiles)
+js/main.js                 Loads Leaflet and the Allmaps plugin (ES modules), then the map
+js/layers.js               Historic OS map layers (National Library of Scotland)
 js/app.js                  Map, pins and pop-ups
+data/georef/               1914 and 1938 sheet georeferencing (see below)
 data/entries/*.json        One file per place: the source of truth
 data/entries.json          Generated from data/entries/ by scripts/build_index.py
 images/postcards/          Postcard scans for pop-ups
 scripts/build_index.py     Validates entries and builds data/entries.json
+scripts/build_georef.py    Builds data/georef/<layer>.json from sheets.json
 ```
 
 ## Adding an entry
@@ -82,14 +85,27 @@ scripts/build_index.py     Validates entries and builds data/entries.json
 
 ## Historic map layers
 
-All historic layers are georeferenced Ordnance Survey maps from the [National Library of Scotland](https://maps.nls.uk/), which lists them as re-usable under CC-BY with credit to NLS. The credit appears in the map's attribution line. Tile URLs are in `js/layers.js`; more layers can be found through the [NLS layers guide](https://maps.nls.uk/guides/georeferencing/layers-list/).
+All historic layers are Ordnance Survey maps scanned by the [National Library of Scotland](https://maps.nls.uk/) and re-usable under CC-BY with the credit "Reproduced with the permission of the National Library of Scotland", which appears in the map's attribution line. Layer definitions are in `js/layers.js`; more NLS layers can be found through the [NLS layers guide](https://maps.nls.uk/guides/georeferencing/layers-list/).
+
+Between 1888 and 1913 the OS revised this area only once (1893–94), so there is no separate layer for those years. NLS's seamless six-inch 1888–1913 tileset is marked by NLS as not for use in other applications, so we don't use it.
+
+### The 1914 and 1938 layers
+
+NLS has scanned these sheets but not stitched them into a layer, so we georeference them ourselves:
+
+1. `data/georef/sheets.json` lists each sheet's NLS image id, the pixel position of its four map-border corners, and the corners' longitude/latitude from the NLS sheet index.
+2. `python3 scripts/build_georef.py` turns that into Allmaps [Georeference Annotations](https://iiif.io/api/extension/georef/) in `data/georef/<layer>.json`.
+3. The map draws them in the browser with the [Allmaps Leaflet plugin](https://allmaps.org/), straight from NLS's IIIF image server.
+
+Corners come from the sheet index, which is rounded to 4 decimal places (about 7 m), so alignment is good to roughly 5 to 10 m. To add a sheet, find it in the [NLS map finder](https://maps.nls.uk/geo/find/), note its image id, measure its corners, and add it to `sheets.json`.
 
 | Layer | Years | Scale |
 |---|---|---|
 | OS London | 1848–51 | 1:5,280 |
 | OS London Town Plan | 1862–74 | 1:1,056 (gaps in central Lewisham) |
 | OS London Town Plan | 1893–95 | 1:1,056 |
-| OS Six Inch, 2nd edition | 1888–1913 | 1:10,560 |
+| OS 25 inch London (6 sheets, stitched by us) | revised 1914, published 1916 | 1:2,500 |
+| OS six inch London (sheets O and P, stitched by us) | 1913–14 revision with 1938 additions, published c.1946 | 1:10,560 |
 | OS National Grid | 1947–64 | 1:1,250 / 1:2,500 |
 
 The modern base map is © OpenStreetMap contributors. If the site gets heavy traffic, switch to a tile provider, because the OpenStreetMap tile servers have a usage policy for heavy users.

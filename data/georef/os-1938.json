@@ -1,0 +1,194 @@
+{
+ "type": "AnnotationPage",
+ "@context": "http://www.w3.org/ns/anno.jsonld",
+ "items": [
+  {
+   "id": "https://maps.nls.uk/view/102345882",
+   "type": "Annotation",
+   "@context": [
+    "http://iiif.io/api/extension/georef/1/context.json",
+    "http://iiif.io/api/presentation/3/context.json"
+   ],
+   "motivation": "georeferencing",
+   "target": {
+    "type": "SpecificResource",
+    "source": {
+     "id": "https://map-view.nls.uk/iiif/2/10234%2F102345882",
+     "type": "ImageService2",
+     "width": 16472,
+     "height": 11704
+    },
+    "selector": {
+     "type": "SvgSelector",
+     "value": "<svg width=\"16472\" height=\"11704\"><polygon points=\"931,725 15302,743 15289,10365 914,10339\" /></svg>"
+    }
+   },
+   "body": {
+    "type": "FeatureCollection",
+    "transformation": {
+     "type": "projective"
+    },
+    "features": [
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        931,
+        725
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        -0.1609,
+        51.4935
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        15302,
+        743
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        -0.0219,
+        51.4935
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        15289,
+        10365
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        -0.022,
+        51.4356
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        914,
+        10339
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        -0.1609,
+        51.4356
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://maps.nls.uk/view/102345888",
+   "type": "Annotation",
+   "@context": [
+    "http://iiif.io/api/extension/georef/1/context.json",
+    "http://iiif.io/api/presentation/3/context.json"
+   ],
+   "motivation": "georeferencing",
+   "target": {
+    "type": "SpecificResource",
+    "source": {
+     "id": "https://map-view.nls.uk/iiif/2/10234%2F102345888",
+     "type": "ImageService2",
+     "width": 16424,
+     "height": 11663
+    },
+    "selector": {
+     "type": "SvgSelector",
+     "value": "<svg width=\"16424\" height=\"11663\"><polygon points=\"930,850 15300,885 15286,10468 909,10424\" /></svg>"
+    }
+   },
+   "body": {
+    "type": "FeatureCollection",
+    "transformation": {
+     "type": "projective"
+    },
+    "features": [
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        930,
+        850
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        -0.0219,
+        51.4935
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        15300,
+        885
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        0.1171,
+        51.4933
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        15286,
+        10468
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        0.1169,
+        51.4355
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        909,
+        10424
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        -0.022,
+        51.4356
+       ]
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

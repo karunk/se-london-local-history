@@ -23,7 +23,14 @@
     if (historic) map.removeLayer(historic);
     historic = null;
     const def = HISTORIC_LAYERS.find((l) => l.id === id);
-    if (def) {
+    if (def && def.annotation) {
+      // Sheet scans we georeferenced ourselves, drawn by the Allmaps plugin.
+      historic = new WarpedMapLayer(new URL(def.annotation, location.href).href, {
+        opacity: Number(opacityInput.value),
+      });
+      historic.getAttribution = () => NLS_ATTRIBUTION + " · " + escapeHtml(def.title) + " · georeferenced with <a href=\"https://allmaps.org/\">Allmaps</a>";
+      historic.addTo(map);
+    } else if (def) {
       historic = L.tileLayer(def.url, {
         maxZoom: 20,
         maxNativeZoom: def.maxNativeZoom,
