@@ -118,7 +118,7 @@
     history.replaceState(null, "", "#" + p.toString());
   }
 
-  function openEntry(e, marker) {
+  function openEntry(e, marker, { jump = false } = {}) {
     panelBody.innerHTML = popupHtml(e);
     panelBody.scrollTop = 0;
     panel.hidden = false;
@@ -126,8 +126,15 @@
     selected = marker;
     marker.getElement()?.classList.add("selected");
     setPinInUrl(e.id);
-    // Keep the pin visible beside the panel.
+    // Keep the pin visible beside the panel (or above it on phones).
     const wide = window.matchMedia("(min-width: 701px)").matches;
+    if (jump) {
+      // Opened from a link: centre the pin in the part of the map the panel leaves free.
+      const z = Math.max(map.getZoom() || 0, 16);
+      const shift = wide ? L.point(-panel.offsetWidth / 2, 0) : L.point(0, panel.offsetHeight / 2);
+      map.setView(map.unproject(map.project(marker.getLatLng(), z).add(shift), z), z, { animate: false });
+      return;
+    }
     map.panInside(marker.getLatLng(), wide
       ? { paddingTopLeft: [panel.offsetWidth + 40, 40], paddingBottomRight: [230, 40] }
       : { paddingTopLeft: [20, 80], paddingBottomRight: [20, panel.offsetHeight + 40] });
@@ -167,8 +174,8 @@
       });
       const pin = new URLSearchParams(location.hash.slice(1)).get("pin");
       if (pin && markers[pin]) {
-        map.setView(markers[pin].m.getLatLng(), 16);
-        openEntry(markers[pin].e, markers[pin].m);
+        // Wait for the study area (which sets the view limits) so nothing moves the map afterwards.
+        areaReady.finally(() => openEntry(markers[pin].e, markers[pin].m, { jump: true }));
       }
     })
     .catch((err) => console.error("Could not load entries:", err));
@@ -180,7 +187,7 @@
   map.getPane("spotlight").style.zIndex = 450; // above map layers, below pins and pop-ups
   map.getPane("spotlight").style.pointerEvents = "none";
 
-  fetch("data/study-area.geojson")
+  const areaReady = fetch("data/study-area.geojson")
     .then((r) => r.json())
     .then((geo) => {
       const rings = geo.features
